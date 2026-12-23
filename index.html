@@ -92,13 +92,10 @@ nav{position:fixed;bottom:0;left:0;right:0;height:66px;background:#fff;border-to
 <div class="card"><div class="ctitle"><span>🏁 Закрытые (<span id="ccnt">0</span>)</span><span>Скрыты с карты</span></div><div id="clist"></div></div>
 </section>
 <section id="p-map" class="page">
-<div class="card" style="padding:10px">
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-<b style="font-size:13px">🗺️ Карта маршрута (Донбасская, 1)</b>
-<button class="bgh bsm" onclick="drawMap(1)">🔄 Обновить</button>
-</div>
+<div class="card" style="padding:12px">
+<div class="ctitle"><span>🗺️ Маршрут от ул. Донбасская, 1</span><span id="mcnt">0 точек</span></div>
 <div id="mapbox"></div>
-<div id="msum" style="font-size:12px;margin-top:8px;background:#f4f6f9;padding:8px;border-radius:8px"></div>
+<button class="bp" style="margin-top:10px" onclick="openYaRoute()">🧭 Открыть маршрут по всем точкам в Яндекс.Картах</button>
 </div>
 </section>
 <section id="p-set" class="page">
@@ -106,14 +103,10 @@ nav{position:fixed;bottom:0;left:0;right:0;height:66px;background:#fff;border-to
 <div style="background:#f4f6f9;padding:10px;border-radius:9px"><div style="font-size:11px;color:#64748b">Частные</div><b id="spaid" style="font-size:17px;color:#10b981">0 ₽</b></div>
 <div style="background:#f4f6f9;padding:10px;border-radius:9px"><div style="font-size:11px;color:#64748b">Гарантия</div><b id="swar" style="font-size:17px;color:#0284c7">0 шт.</b></div>
 </div></div>
-<div class="card"><div class="ctitle">⚙️ Настройки ИИ</div>
-<label>OpenRouter API Key (необязательно):</label><input id="ckey" type="password" placeholder="sk-or-v1-...">
-<button class="bp" style="margin-top:9px" onclick="saveCfg()">💾 Сохранить</button>
-</div>
 </section>
 </div>
 <div id="modal" class="mb"><div class="md">
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b id="mtitle">Заявка</b><button class="bgh bsm" onclick="cMod()">✕</button></div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>Карточка заявки</b><button class="bgh bsm" onclick="cMod()">✕</button></div>
 <input type="hidden" id="mid">
 <div class="g2">
 <div><label>Тип</label><select id="mtype"><option value="paid">🟢 Платная</option><option value="warranty">🔵 Гарантия</option></select></div>
@@ -141,6 +134,8 @@ nav{position:fixed;bottom:0;left:0;right:0;height:66px;background:#fff;border-to
 <button class="nb" data-p="p-set" onclick="go('p-set')">🧰<span>Касса</span></button>
 </nav>
 <script>
-const BASE={a:"Воронеж, ул. Донбасская, 1",lat:51.66855,lng:39.18525};
-let st={orders:[],key:""},dtype="unknown",rec=null,onRec=false,tmr=null,hiId=null;
-try{const s=JSON.parse(localStorage.getItem("sm_v3"));if(s)st=s;}catch(e){}
+let st={orders:new Array()},dtype="unknown",rec=null,onRec=false,tmr=null,hiId=null;
+try{const s=JSON.parse(localStorage.getItem("sm_v4"));if(s&&s.orders)st=s;}catch(e){}
+render();
+function save(){localStorage.setItem("sm_v4",JSON.stringify(st));render();}
+function toast(m,c){const t=document.getElementById("toast");t.textContent=m;t.style.background=c||"#10b981";t.style.display="block";setTimeout(function(){t.style.display="none";},2300);}
