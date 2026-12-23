@@ -5,10 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#ffffff" />
   <title>СервисМастер ИИ — Воронеж</title>
-
-  <link rel="stylesheet" href="https://unpkg.com" crossorigin="" />
-  <script src="https://unpkg.com" crossorigin=""></script>
-
+  <link rel="stylesheet" href="https://unpkg.com" />
+  <script src="https://unpkg.com"></script>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -23,7 +21,6 @@
       --work: #f59e0b;
       --danger: #ef4444;
     }
-
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
@@ -32,13 +29,11 @@
       color: var(--text);
       padding-bottom: 84px;
     }
-
     header {
       position: sticky;
       top: 0;
       z-index: 900;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
+      background: #ffffff;
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
       display: flex;
@@ -46,7 +41,7 @@
       align-items: center;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
-    header h1 { margin: 0; font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 8px; color: #0f172a; }
+    header h1 { margin: 0; font-size: 17px; font-weight: 700; color: #0f172a; }
     .badge-base {
       font-size: 11px;
       background: var(--card-2);
@@ -56,11 +51,9 @@
       border: 1px solid var(--border);
       font-weight: 600;
     }
-
     .container { padding: 14px; max-width: 720px; margin: 0 auto; }
     .tab-page { display: none; }
     .tab-page.active { display: block; }
-
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -74,13 +67,11 @@
       font-weight: 700;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.4px;
       margin: 0 0 10px 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-
     button {
       font-family: inherit;
       border: none;
@@ -93,7 +84,6 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: opacity 0.15s, transform 0.1s;
     }
     button:active { transform: scale(0.98); }
     button:disabled { opacity: 0.4; cursor: not-allowed; }
@@ -104,7 +94,6 @@
     .btn-danger { background: var(--danger); color: #ffffff; }
     .btn-ghost { background: var(--card-2); color: #1e293b; border: 1px solid var(--border); }
     .btn-sm { padding: 7px 10px; font-size: 12px; border-radius: 8px; }
-
     .record-btn {
       width: 100%;
       padding: 18px;
@@ -123,7 +112,6 @@
       70% { box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); }
       100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
     }
-
     label { display: block; font-size: 12px; font-weight: 600; color: #475569; margin: 8px 0 4px; }
     input, textarea, select {
       width: 100%;
@@ -135,14 +123,8 @@
       font-size: 14px;
       font-family: inherit;
     }
-    input:focus, textarea:focus, select:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-    }
-    textarea { resize: vertical; min-height: 84px; }
+    textarea { resize: vertical; min-height: 80px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-
     .pill {
       display: inline-block;
       padding: 3px 9px;
@@ -155,7 +137,6 @@
     .pill-warranty { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
     .pill-work { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
     .pill-unknown { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
-
     .order-item {
       background: #ffffff;
       border: 1px solid var(--border);
@@ -163,112 +144,41 @@
       border-radius: 12px;
       padding: 12px;
       margin-bottom: 10px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
     }
     .order-item.warranty { border-left-color: var(--warranty); }
     .order-item.in_work { border-left-color: var(--work); background: #fffbeb; }
     .order-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .order-num {
-      background: var(--card-2);
-      color: #0f172a;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 13px;
-    }
+    .order-num { background: var(--card-2); color: #0f172a; font-weight: 800; padding: 2px 8px; border-radius: 6px; font-size: 13px; }
     .order-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-
-    #map {
-      width: 100%;
-      height: 60vh;
-      min-height: 360px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      z-index: 1;
-    }
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 12px;
-      margin-top: 10px;
-      color: #475569;
-    }
+    #map { width: 100%; height: 60vh; min-height: 360px; border-radius: 14px; border: 1px solid var(--border); z-index: 1; }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; margin-top: 10px; color: #475569; }
     .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; margin-right: 4px; }
-
     .custom-pin {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-weight: 800;
-      font-size: 12px;
-      border-radius: 50%;
-      border: 2px solid #fff;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.35);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 800; font-size: 12px;
+      border-radius: 50%; border: 2px solid #fff; box-shadow: 0 3px 10px rgba(0,0,0,0.35);
     }
-
     nav.bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 70px;
-      background: rgba(255, 255, 255, 0.98);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      z-index: 1000;
-      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.05);
+      position: fixed; bottom: 0; left: 0; right: 0; height: 70px;
+      background: #ffffff; border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr); z-index: 1000;
     }
-    .nav-btn {
-      background: transparent;
-      color: var(--muted);
-      border-radius: 0;
-      flex-direction: column;
-      font-size: 11px;
-      gap: 4px;
-      padding: 6px 2px;
-    }
+    .nav-btn { background: transparent; color: var(--muted); border-radius: 0; flex-direction: column; font-size: 11px; gap: 4px; padding: 6px 2px; }
     .nav-btn.active { color: var(--primary); font-weight: 700; }
     .nav-icon { font-size: 19px; line-height: 1; }
-
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      z-index: 1100;
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      z-index: 1100; display: none; align-items: flex-end; justify-content: center;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: #ffffff;
-      color: #0f172a;
-      width: 100%;
-      max-width: 720px;
-      max-height: 90vh;
-      overflow-y: auto;
-      border-radius: 18px 18px 0 0;
-      padding: 16px;
-      border-top: 1px solid var(--border);
-      box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.15);
+      background: #ffffff; color: #0f172a; width: 100%; max-width: 720px;
+      max-height: 90vh; overflow-y: auto; border-radius: 18px 18px 0 0; padding: 16px;
     }
     .toast {
-      position: fixed;
-      top: 64px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #10b981;
-      color: #ffffff;
-      font-weight: 700;
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      z-index: 2000;
-      display: none;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      position: fixed; top: 64px; left: 50%; transform: translateX(-50%);
+      background: #10b981; color: #ffffff; font-weight: 700; padding: 9px 16px;
+      border-radius: 999px; font-size: 13px; z-index: 2000; display: none;
     }
   </style>
 </head>
@@ -277,34 +187,23 @@
   <h1>🛠️ СервисМастер <span style="color:var(--primary)">ИИ</span></h1>
   <span class="badge-base">📍 Воронеж, Донбасская 1</span>
 </header>
-
 <div id="toast" class="toast"></div>
-
 <div class="container">
-
   <section id="tab-call" class="tab-page active">
     <div class="card">
       <div class="card-title">
         <span>📞 Приём звонка со стационарного</span>
         <span id="rec-status" style="font-size:11px; color:var(--muted);">Готов</span>
       </div>
-
       <button id="btn-record" class="record-btn" onclick="toggleRecording()">
         🎙️ Начать запись разговора (громкая связь)
       </button>
-
       <div style="display:flex; gap:8px; margin-top:10px;">
-        <button class="btn-ghost btn-sm" style="flex:1" onclick="simulateCall('paid')">
-          🧪 Тест: Платная
-        </button>
-        <button class="btn-ghost btn-sm" style="flex:1" onclick="simulateCall('warranty')">
-          🧪 Тест: Гарантия
-        </button>
+        <button class="btn-ghost btn-sm" style="flex:1" onclick="simulateCall('paid')">🧪 Тест: Платная</button>
+        <button class="btn-ghost btn-sm" style="flex:1" onclick="simulateCall('warranty')">🧪 Тест: Гарантия</button>
       </div>
-
       <label>Стенограмма разговора (автозаполнение с микрофона или ручной ввод):</label>
       <textarea id="transcript" placeholder="Здесь появится текст разговора..."></textarea>
-
       <button class="btn-primary" style="margin-top:10px;" onclick="analyzeCall()">
         🧠 Анализировать разговор и определить статус
       </button>
@@ -315,15 +214,12 @@
         <span>✅ Подтверждение заявки мастером</span>
         <span id="draft-badge" class="pill pill-unknown">Не определено</span>
       </div>
-
       <div id="ai-reason" style="font-size:12px; color:#1e293b; background:var(--bg); border:1px solid var(--border); padding:8px 10px; border-radius:8px; margin-bottom:10px;"></div>
-
       <label>Статус заявки (подтвердите или скорректируйте):</label>
       <div class="grid-2">
         <button id="pick-paid" class="btn-ghost" onclick="setDraftType('paid')">🟢 Платная (Частный)</button>
         <button id="pick-warranty" class="btn-ghost" onclick="setDraftType('warranty')">🔵 Гарантия (АСЦ)</button>
       </div>
-
       <div class="grid-2">
         <div>
           <label>Телефон клиента</label>
@@ -334,10 +230,8 @@
           <input id="d-time" type="time" />
         </div>
       </div>
-
       <label>Адрес в Воронеже (для маршрута на карте)</label>
       <input id="d-address" placeholder="Например: Московский проспект 97" />
-
       <div class="grid-2">
         <div>
           <label>Техника / Модель</label>
@@ -352,10 +246,8 @@
           <input id="d-diag-price" type="number" placeholder="1000" />
         </div>
       </div>
-
       <label>Жалоба / описание неисправности</label>
       <textarea id="d-issue" style="min-height:60px;"></textarea>
-
       <button class="btn-primary" style="margin-top:12px; background:var(--paid); color:#ffffff;" onclick="confirmAndEnqueue()">
         📥 Подтвердить статус и поставить в очередь
       </button>
@@ -370,9 +262,7 @@
       </div>
       <button class="btn-ghost btn-sm" onclick="openManualNew()">+ Вручную</button>
     </div>
-
     <div id="queue-list"></div>
-
     <div class="card" style="margin-top:16px;">
       <div class="card-title">
         <span>🏁 Закрытые заявки (<span id="closed-count">0</span>)</span>
@@ -381,24 +271,20 @@
       <div id="closed-list"></div>
     </div>
   </section>
-
   <section id="tab-map" class="tab-page">
     <div class="card" style="padding:10px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
         <span style="font-size:13px; font-weight:700; color:#0f172a;">🗺️ Маршрут от ул. Донбасская, 1</span>
         <button class="btn-ghost btn-sm" onclick="refreshMapRoute(true)">🔄 Обновить точки</button>
       </div>
-
       <div id="map"></div>
-
       <div id="route-summary" style="font-size:12px; color:#1e293b; margin-top:8px; background:var(--bg); border:1px solid var(--border); padding:8px 10px; border-radius:8px;">
         Загрузка маршрута...
       </div>
-
       <div class="legend">
         <span><i class="dot" style="background:#a855f7;"></i>База (Донбасская 1)</span>
-        <span><i class="dot" style="background:#10b981;"></i>Платная (в очереди)</span>
-        <span><i class="dot" style="background:#0284c7;"></i>Гарантия (в очереди)</span>
+        <span><i class="dot" style="background:#10b981;"></i>Платная</span>
+        <span><i class="dot" style="background:#0284c7;"></i>Гарантия</span>
         <span><i class="dot" style="background:#f59e0b;"></i>В работе</span>
       </div>
     </div>
@@ -418,25 +304,22 @@
         </div>
       </div>
     </div>
-
     <div class="card">
       <div class="card-title">🤖 ИИ-диагност на выезде</div>
       <label>Модель техники и симптомы поломки:</label>
-      <input id="diag-query" placeholder="Например: Bosch KGN39 мигает температура, обмерз испаритель" />
+      <input id="diag-query" placeholder="Например: Bosch KGN39 мигает температура" />
       <button class="btn-primary" style="margin-top:8px;" onclick="runAiDiagnostic()">🔍 Подсказать причины и проверку</button>
       <div id="diag-result" style="display:none; margin-top:10px; font-size:13px; color:#1e293b; line-height:1.45; background:var(--bg); border:1px solid var(--border); padding:10px; border-radius:10px; white-space:pre-wrap;"></div>
     </div>
-
     <div class="card">
       <div class="card-title">⚙️ Настройки ИИ и базы</div>
       <label>Базовый адрес старта (Воронеж):</label>
       <input id="cfg-base" value="Воронеж, ул. Донбасская, 1" />
-      <label>OpenRouter / OpenAI API Key (необязательно — без него работает встроенный анализатор):</label>
+      <label>OpenRouter API Key (необязательно):</label>
       <input id="cfg-apikey" type="password" placeholder="sk-or-v1-..." />
       <label>Модель ИИ:</label>
       <input id="cfg-model" value="openai/gpt-4o-mini" />
       <button class="btn-primary" style="margin-top:10px;" onclick="saveSettings()">💾 Сохранить настройки</button>
-
       <div class="grid-2" style="margin-top:12px;">
         <button class="btn-ghost btn-sm" onclick="exportBackup()">📤 Скачать JSON</button>
         <button class="btn-ghost btn-sm" onclick="document.getElementById('import-file').click()">📥 Загрузить JSON</button>
@@ -444,7 +327,6 @@
       </div>
     </div>
   </section>
-
 </div>
 
 <div id="order-modal" class="modal-backdrop">
@@ -453,9 +335,7 @@
       <h3 id="m-title" style="margin:0; font-size:16px;">Карточка заявки</h3>
       <button class="btn-ghost btn-sm" onclick="closeModal()">✕</button>
     </div>
-
     <input type="hidden" id="m-id" />
-
     <div class="grid-2">
       <div>
         <label>Тип заявки</label>
@@ -468,51 +348,320 @@
         <label>Статус выполнения</label>
         <select id="m-status">
           <option value="queued">В очереди</option>
-          <option value="in_work">🟠 В работе (на объекте)</option>
+          <option value="in_work">🟠 В работе</option>
           <option value="closed">🏁 Закрыта (убрать с карты)</option>
         </select>
       </div>
     </div>
-
     <div class="grid-2">
-      <div>
-        <label>Телефон</label>
-        <input id="m-phone" />
-      </div>
-      <div>
-        <label>Время визита</label>
-        <input id="m-time" type="time" />
-      </div>
+      <div><label>Телефон</label><input id="m-phone" /></div>
+      <div><label>Время визита</label><input id="m-time" type="time" /></div>
     </div>
-
     <label>Адрес (Воронеж)</label>
     <input id="m-address" />
-
     <div class="grid-2">
-      <div>
-        <label>Модель техники</label>
-        <input id="m-model" />
-      </div>
-      <div id="m-wrap-sale">
-        <label>Дата продажи</label>
-        <input id="m-sale-date" />
-      </div>
-      <div id="m-wrap-diag">
-        <label>Выезд и диагностика (₽)</label>
-        <input id="m-diag-price" type="number" />
-      </div>
+      <div><label>Модель техники</label><input id="m-model" /></div>
+      <div id="m-wrap-sale"><label>Дата продажи</label><input id="m-sale-date" /></div>
+      <div id="m-wrap-diag"><label>Выезд и диагностика (₽)</label><input id="m-diag-price" type="number" /></div>
     </div>
-
-    <div id="m-wrap-serial">
-      <label>Серийный номер / Номер акта АСЦ</label>
-      <input id="m-serial" placeholder="S/N или № акта" />
-    </div>
-
+    <div id="m-wrap-serial"><label>Серийный номер / № акта АСЦ</label><input id="m-serial" /></div>
     <label>Жалоба клиента</label>
     <textarea id="m-issue" style="min-height:54px;"></textarea>
-
     <label>Выполненные работы и запчасти</label>
-    <textarea id="m-work-done" style="min-height:60px;" placeholder="Что сделано, какие детали заменены..."></textarea>
-
+    <textarea id="m-work-done" style="min-height:60px;"></textarea>
     <div id="m-wrap-money" class="grid-2">
-      <div>
+      <div><label>Итого с клиента (₽)</label><input id="m-total" type="number" /></div>
+      <div><label>Расход на запчасти (₽)</label><input id="m-parts-cost" type="number" /></div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:8px; margin-top:14px;">
+      <button class="btn-primary" onclick="saveModalOrder()">💾 Сохранить изменения</button>
+      <div class="grid-2">
+        <button class="btn-ghost btn-sm" onclick="openExternalNav()">🧭 В навигатор</button>
+        <button class="btn-ghost btn-sm" onclick="copyClientReport()">📋 Отчёт клиенту</button>
+      </div>
+      <button class="btn-danger btn-sm" onclick="deleteOrder()">🗑️ Удалить заявку</button>
+    </div>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-tab="tab-call" onclick="switchTab('tab-call')"><span class="nav-icon">📞</span><span>Звонок ИИ</span></button>
+  <button class="nav-btn" data-tab="tab-queue" onclick="switchTab('tab-queue')"><span class="nav-icon">📋</span><span>Очередь (<span id="nav-q-count">0</span>)</span></button>
+  <button class="nav-btn" data-tab="tab-map" onclick="switchTab('tab-map')"><span class="nav-icon">🗺️</span><span>Карта</span></button>
+  <button class="nav-btn" data-tab="tab-tools" onclick="switchTab('tab-tools')"><span class="nav-icon">🧰</span><span>Касса и ИИ</span></button>
+</nav>
+<script>
+  const DEFAULT_BASE = { address: "Воронеж, ул. Донбасская, 1", lat: 51.66855, lng: 39.18525 };
+  let state = {
+    orders: new Array(),
+    settings: { baseAddress: DEFAULT_BASE.address, baseLat: DEFAULT_BASE.lat, baseLng: DEFAULT_BASE.lng, apiKey: "", model: "openai/gpt-4o-mini" }
+  };
+  let draftType = "unknown";
+  let recognition = null;
+  let isRecording = false;
+  let map = null;
+  let mapLayers = new Array();
+
+  window.addEventListener("DOMContentLoaded", () => {
+    loadState();
+    document.getElementById("cfg-base").value = state.settings.baseAddress;
+    document.getElementById("cfg-apikey").value = state.settings.apiKey || "";
+    document.getElementById("cfg-model").value = state.settings.model || "openai/gpt-4o-mini";
+    renderAll();
+  });
+
+  function loadState() {
+    try {
+      const saved = localStorage.getItem("service_master_ai_v1");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        state.orders = parsed.orders || new Array();
+        state.settings = Object.assign({}, state.settings, parsed.settings || {});
+      }
+    } catch (e) { console.error(e); }
+  }
+
+  function saveState() {
+    localStorage.setItem("service_master_ai_v1", JSON.stringify(state));
+    renderAll();
+  }
+
+  function showToast(msg, color = "#10b981") {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.style.background = color;
+    t.style.display = "block";
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => { t.style.display = "none"; }, 2600);
+  }
+
+  function switchTab(tabId) {
+    document.querySelectorAll(".tab-page").forEach(el => el.classList.remove("active"));
+    document.querySelectorAll(".nav-btn").forEach(el => el.classList.remove("active"));
+    document.getElementById(tabId).classList.add("active");
+    document.querySelector('.nav-btn[data-tab="' + tabId + '"]').classList.add("active");
+    if (tabId === "tab-map") {
+      setTimeout(() => { initMap(); refreshMapRoute(false); }, 80);
+    }
+  }
+
+  function toggleRecording() {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) { showToast("Нет поддержки голоса в браузере", "#f59e0b"); return; }
+    if (isRecording && recognition) { recognition.stop(); return; }
+    recognition = new SpeechRec();
+    recognition.lang = "ru-RU";
+    recognition.continuous = true;
+    recognition.interimResults = true;
+    const btn = document.getElementById("btn-record");
+    const status = document.getElementById("rec-status");
+    const textarea = document.getElementById("transcript");
+    let finalText = textarea.value ? textarea.value + " " : "";
+    recognition.onstart = () => {
+      isRecording = true; btn.classList.add("recording");
+      btn.innerHTML = "⏹️ Завершить звонок и остановить запись";
+      status.textContent = "🔴 Идёт запись..."; status.style.color = "#ef4444";
+    };
+    recognition.onresult = (event) => {
+      let interim = "";
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        if (event.results.item(i).isFinal) finalText += event.results.item(i).item(0).transcript + " ";
+        else interim += event.results.item(i).item(0).transcript;
+      }
+      textarea.value = (finalText + interim).trim();
+    };
+    recognition.onerror = (e) => { showToast("Ошибка микрофона: " + e.error, "#ef4444"); };
+    recognition.onend = () => {
+      isRecording = false; btn.classList.remove("recording");
+      btn.innerHTML = "🎙️ Начать запись разговора (громкая связь)";
+      status.textContent = "Запись завершена"; status.style.color = "#10b981";
+      if (textarea.value.trim().length > 5) analyzeCall();
+    };
+    recognition.start();
+  }
+
+  function simulateCall(kind) {
+    const samples = {
+      paid: "Алло, здравствуйте! Холодильник Indesit перестал морозить. Адрес Воронеж, Московский проспект 97. Телефон 8 920 455 12 34. Мастер: Выезд и диагностика будут стоить 1000 рублей, приеду сегодня в 15:30.",
+      warranty: "Добрый день, сломалась стиральная машина Haier HW60, не сливает воду. Мастер: Подскажите точную модель техники и дату продажи? Клиент: Модель Haier HW60-BP12929A, дата продажи 14.08.2025. Адрес Плехановская 42, телефон 8 951 888 77 66, удобно в 17:00."
+    };
+    document.getElementById("transcript").value = samples[kind];
+    analyzeCall();
+  }
+
+  async function analyzeCall() {
+    const text = document.getElementById("transcript").value.trim();
+    if (!text) { showToast("Введите или запишите разговор", "#f59e0b"); return; }
+    const localResult = parseCallLocally(text);
+    if (state.settings.apiKey) {
+      showToast("Анализирую через ИИ...");
+      try {
+        const aiResult = await parseCallWithLLM(text);
+        if (aiResult) { fillDraftCard(aiResult); return; }
+      } catch (e) { console.warn(e); }
+    }
+    fillDraftCard(localResult);
+  }
+
+  function parseCallLocally(text) {
+    const low = text.toLowerCase();
+    const hasPaidPhrase = /(выезд\s*(и\s*)?диагностик|диагностик\w*\s*(и\s*)?выезд|выезд\s*стоит)/i.test(low);
+    const priceMatch = text.match(/(?:выезд[^0-9]{0,25}|диагностик[^0-9]{0,25}|стоит[^0-9]{0,15})(\d{3,5})\s*(?:руб|₽|р\b)?/i) || text.match(/(\d{3,5})\s*(?:руб|₽)/i);
+    const hasSaleDateAsk = /(дат\w*\s*продаж|дат\w*\s*покупк|по\s*чеку|гарантийн)/i.test(low);
+    const hasModelAsk = /(модел\w*|марк\w*\s*и\s*модел|серийн)/i.test(low);
+    const dateMatch = text.match(/(\d{1,2}[./-]\d{1,2}[./-]\d{2,4})/);
+    let type = "unknown";
+    let reason = "Не найдено однозначных маркеров. Выберите тип вручную.";
+    if (hasPaidPhrase && priceMatch) {
+      type = "paid"; reason = "Платная заявка: фраза о выезде/диагностике + сумма " + priceMatch.at(1) + " ₽.";
+    } else if ((hasSaleDateAsk && (hasModelAsk || dateMatch)) || (dateMatch && /гарант/i.test(low))) {
+      type = "warranty"; reason = "Гарантия (АСЦ): уточнение модели и даты продажи" + (dateMatch ? " (" + dateMatch.at(1) + ")" : "") + ".";
+    } else if (priceMatch && !dateMatch) {
+      type = "paid"; reason = "Озвучена сумма (" + priceMatch.at(1) + " ₽) без запроса даты продажи.";
+    }
+    const phoneMatch = text.match(/(\+7|8)[\s\-()]*\d{3}[\s\-()]*\d{3}[\s\-]*\d{2}[\s\-]*\d{2}/);
+    const timeMatch = text.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
+    let address = "";
+    const addrMatch = text.match(/адрес[:\s-]*([^.!?\n,]+(?:,\s*[^.!?\n]+)?)/i);
+    if (addrMatch) address = addrMatch.at(1).replace(/воронеж,?\s*/i, "").trim();
+    const modelMatch = text.match(/\b([A-Za-z]{2,15}[\s-]?[A-Za-z0-9-]{2,15})\b/);
+    return {
+      type, reason,
+      phone: phoneMatch ? phoneMatch.at(0) : "",
+      time: timeMatch ? timeMatch.at(1).padStart(2, "0") + ":" + timeMatch.at(2) : "",
+      address, model: modelMatch ? modelMatch.at(1) : "",
+      saleDate: dateMatch ? dateMatch.at(1) : "",
+      diagPrice: priceMatch ? priceMatch.at(1) : "",
+      issue: text.slice(0, 160)
+    };
+  }
+  async function parseCallWithLLM(text) {
+    const prompt = 'Верни ТОЛЬКО JSON без markdown: {"type":"paid|warranty|unknown","reason":"","phone":"","time":"HH:MM","address":"","model":"","saleDate":"","diagPrice":"","issue":""}. Правила: paid если выезд и диагностика + сумма; warranty если уточняет модель и дату продажи. Текст: ' + text;
+    const resp = await fetch("https://openrouter.ai", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + state.settings.apiKey },
+      body: JSON.stringify({ model: state.settings.model || "openai/gpt-4o-mini", messages: new Array({ role: "user", content: prompt }), temperature: 0.1 })
+    });
+    const data = await resp.json();
+    const raw = (data.choices && data.choices.at(0) && data.choices.at(0).message.content) || "";
+    return JSON.parse(raw.replace(/```json|```/g, "").trim());
+  }
+
+  function fillDraftCard(res) {
+    document.getElementById("draft-card").style.display = "block";
+    document.getElementById("ai-reason").textContent = "🤖 " + res.reason;
+    document.getElementById("d-phone").value = res.phone || "";
+    document.getElementById("d-time").value = res.time || "";
+    document.getElementById("d-address").value = res.address || "";
+    document.getElementById("d-model").value = res.model || "";
+    document.getElementById("d-sale-date").value = res.saleDate || "";
+    document.getElementById("d-diag-price").value = res.diagPrice || "";
+    document.getElementById("d-issue").value = res.issue || "";
+    setDraftType(res.type || "unknown");
+    document.getElementById("draft-card").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function setDraftType(type) {
+    draftType = type;
+    const badge = document.getElementById("draft-badge");
+    document.getElementById("pick-paid").className = type === "paid" ? "btn-paid" : "btn-ghost";
+    document.getElementById("pick-warranty").className = type === "warranty" ? "btn-warranty" : "btn-ghost";
+    if (type === "paid") {
+      badge.className = "pill pill-paid"; badge.textContent = "ПЛАТНАЯ (ЧАСТНЫЙ)";
+      document.getElementById("wrap-diag-price").style.display = "block";
+      document.getElementById("wrap-sale-date").style.display = "none";
+    } else if (type === "warranty") {
+      badge.className = "pill pill-warranty"; badge.textContent = "ГАРАНТИЯ (АСЦ)";
+      document.getElementById("wrap-diag-price").style.display = "none";
+      document.getElementById("wrap-sale-date").style.display = "block";
+    } else {
+      badge.className = "pill pill-unknown"; badge.textContent = "УТОЧНИТЬ СТАТУС";
+      document.getElementById("wrap-diag-price").style.display = "block";
+      document.getElementById("wrap-sale-date").style.display = "block";
+    }
+  }
+
+  async function confirmAndEnqueue() {
+    if (draftType === "unknown") { showToast("Выберите статус: Платная или Гарантия", "#f59e0b"); return; }
+    const address = document.getElementById("d-address").value.trim();
+    if (!address) { showToast("Укажите адрес", "#f59e0b"); return; }
+    const newOrder = {
+      id: Date.now().toString(), createdAt: Date.now(), type: draftType, status: "queued",
+      phone: document.getElementById("d-phone").value.trim(), visitTime: document.getElementById("d-time").value.trim(),
+      address, model: document.getElementById("d-model").value.trim(), saleDate: document.getElementById("d-sale-date").value.trim(),
+      diagPrice: Number(document.getElementById("d-diag-price").value) || 0, issue: document.getElementById("d-issue").value.trim(),
+      serial: "", workDone: "", totalPrice: 0, partsCost: 0, lat: null, lng: null
+    };
+    const active = state.orders.filter(o => o.status !== "closed");
+    const closed = state.orders.filter(o => o.status === "closed");
+    const inWork = active.filter(o => o.status === "in_work");
+    const queued = active.filter(o => o.status === "queued").concat(newOrder);
+    queued.sort((a, b) => (a.visitTime && b.visitTime) ? a.visitTime.localeCompare(b.visitTime) : a.createdAt - b.createdAt);
+    state.orders = inWork.concat(queued, closed);
+    document.getElementById("transcript").value = "";
+    document.getElementById("draft-card").style.display = "none";
+    saveState(); showToast("Заявка поставлена в очередь!"); switchTab("tab-queue");
+    const coords = await geocodeVoronezh(newOrder.address);
+    if (coords) {
+      const target = state.orders.find(o => o.id === newOrder.id);
+      if (target) { target.lat = coords.lat; target.lng = coords.lng; saveState(); }
+    }
+  }
+
+  async function geocodeVoronezh(rawAddress) {
+    const query = rawAddress.toLowerCase().includes("воронеж") ? rawAddress : "Воронеж, " + rawAddress;
+    try {
+      const res = await fetch("https://openstreetmap.org" + encodeURIComponent(query));
+      const data = await res.json();
+      if (data && data.at(0)) return { lat: parseFloat(data.at(0).lat), lng: parseFloat(data.at(0).lon) };
+    } catch (e) { console.warn(e); }
+    return null;
+  }
+
+  function renderAll() {
+    const active = state.orders.filter(o => o.status !== "closed");
+    const closed = state.orders.filter(o => o.status === "closed");
+    document.getElementById("nav-q-count").textContent = active.length;
+    document.getElementById("closed-count").textContent = closed.length;
+    const qContainer = document.getElementById("queue-list");
+    qContainer.innerHTML = active.length === 0
+      ? '<div class="card" style="text-align:center; color:var(--muted); padding:24px;">Активных заявок в очереди нет</div>'
+      : active.map((o, idx) => {
+          const isWar = o.type === "warranty", isWork = o.status === "in_work";
+          const pill = isWork ? '<span class="pill pill-work">🟠 В работе</span>' : isWar ? '<span class="pill pill-warranty">🔵 Гарантия АСЦ</span>' : '<span class="pill pill-paid">🟢 Платная</span>';
+          const info = isWar ? "📅 Продажа: <b>" + (o.saleDate || "не указана") + "</b>" : "💵 Диагностика: <b>" + (o.diagPrice ? o.diagPrice + " ₽" : "по прайсу") + "</b>";
+          return '<div class="order-item ' + (isWar ? "warranty" : "") + ' ' + (isWork ? "in_work" : "") + '"><div class="order-header"><div><span class="order-num">#' + (idx + 1) + '</span> ' + pill + (o.visitTime ? ' <span style="font-size:12px; color:#d97706; font-weight:700;">⏰ ' + o.visitTime + '</span>' : '') + '</div><div style="display:flex; gap:4px;"><button class="btn-ghost btn-sm" onclick="moveOrder(\'' + o.id + '\', -1)" ' + (idx === 0 ? "disabled" : "") + '>▲</button><button class="btn-ghost btn-sm" onclick="moveOrder(\'' + o.id + '\', 1)" ' + (idx === active.length - 1 ? "disabled" : "") + '>▼</button></div></div><div style="font-size:15px; font-weight:700; margin-top:6px;">📍 ' + escapeHtml(o.address) + '</div><div style="font-size:13px; color:#334155; margin-top:2px;">🔧 ' + escapeHtml(o.model || "Техника не указана") + ' • ' + info + '</div><div style="font-size:12px; color:var(--muted); margin-top:4px;">' + escapeHtml(o.issue || "") + '</div><div class="order-actions">' + (!isWork ? '<button class="btn-work btn-sm" onclick="quickStatus(\'' + o.id + '\', \'in_work\')">▶ В работу</button>' : '') + '<button class="btn-paid btn-sm" onclick="openOrderModal(\'' + o.id + '\', true)">✅ Закрыть</button><button class="btn-ghost btn-sm" onclick="openOrderModal(\'' + o.id + '\', false)">✏️ Открыть</button>' + (o.phone ? '<a href="tel:' + o.phone + '" style="text-decoration:none;"><button class="btn-ghost btn-sm">📞 Позвонить</button></a>' : '') + '</div></div>';
+        }).join("");
+    document.getElementById("closed-list").innerHTML = closed.length === 0
+      ? '<div style="font-size:12px; color:var(--muted);">Архив пуст</div>'
+      : closed.slice().reverse().map(o => '<div style="padding:8px 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;"><div><div style="font-size:13px; font-weight:600;">' + (o.type === "warranty" ? "🔵 " : "🟢 ") + escapeHtml(o.address) + '</div><div style="font-size:11px; color:var(--muted);">' + escapeHtml(o.model) + '</div></div><button class="btn-ghost btn-sm" onclick="openOrderModal(\'' + o.id + '\', false)">Открыть</button></div>').join("");
+    const paidSum = closed.filter(o => o.type === "paid").reduce((acc, o) => acc + (Number(o.totalPrice) || Number(o.diagPrice) || 0), 0);
+    document.getElementById("stat-paid").textContent = paidSum.toLocaleString("ru-RU") + " ₽";
+    document.getElementById("stat-warranty").textContent = closed.filter(o => o.type === "warranty").length + " шт.";
+  }
+
+  function moveOrder(id, dir) {
+    const active = state.orders.filter(o => o.status !== "closed");
+    const closed = state.orders.filter(o => o.status === "closed");
+    const idx = active.findIndex(o => o.id === id);
+    if (idx < 0 || idx + dir < 0 || idx + dir >= active.length) return;
+    const tmp = active.at(idx); active.splice(idx, 1); active.splice(idx + dir, 0, tmp);
+    state.orders = active.concat(closed); saveState();
+  }
+
+  function quickStatus(id, st) {
+    const o = state.orders.find(x => x.id === id); if (!o) return;
+    o.status = st;
+    if (st === "in_work") state.orders = new Array(o).concat(state.orders.filter(x => x.id !== id));
+    saveState(); showToast("Статус обновлён");
+  }
+
+  function initMap() {
+    if (map) { map.invalidateSize(); return; }
+    map = L.map("map").setView(new Array(state.settings.baseLat, state.settings.baseLng), 12);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(map);
+  }
+
+  async function refreshMapRoute(force) {
+    if (!map) initMap();
+    mapLayers.forEach(l => map.removeLayer(l)); mapLayers = new Array();
