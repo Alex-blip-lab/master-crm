@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>СервисМастер ИИ — Воронеж</title>
+
+  <!-- Leaflet CSS для встроенных карт -->
+  <link rel="stylesheet" href="https://unpkg.com" crossorigin="" />
+  <script src="https://unpkg.com" crossorigin=""></script>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #3b82f6;
+      --paid: #10b981;
+      --warranty: #0ea5e9;
+      --work: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 { margin: 0; font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .badge-base {
+      font-size: 11px;
+      background: var(--card-2);
+      color: var(--muted);
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .container { padding: 14px; max-width: 720px; margin: 0 auto; }
+    .tab-page { display: none; }
+    .tab-page.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin: 0 0 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Кнопки */
+    button {
+      font-family: inherit;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    button:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; width: 100%; }
+    .btn-paid { background: var(--paid); color: #052e16; }
+    .btn-warranty { background: var(--warranty); color: #082f49; }
+    .btn-work { background: var(--work); color: #451a03; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-ghost { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-sm { padding: 7px 10px; font-size: 12px; border-radius: 8px; }
+
+    /* Большая кнопка записи звонка */
+    .record-btn {
+      width: 100%;
+      padding: 18px;
+      font-size: 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+    }
+    .record-btn.recording {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      animation: pulse 1.3s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65); }
+      70% { box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+
+    /* Поля ввода */
+    label { display: block; font-size: 12px; color: var(--muted); margin: 8px 0 4px; }
+    input, textarea, select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    textarea { resize: vertical; min-height: 84px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* Бейджи типов заявок */
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .pill-paid { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .pill-warranty { background: rgba(14, 165, 233, 0.2); color: #38bdf8; border: 1px solid rgba(14, 165, 233, 0.4); }
+    .pill-work { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .pill-unknown { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.4); }
+
+    /* Карточка в очереди */
+    .order-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--paid);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .order-item.warranty { border-left-color: var(--warranty); }
+    .order-item.in_work { border-left-color: var(--work); background: #232838; }
+    .order-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .order-num {
+      background: var(--card-2);
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .order-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+    /* Карта */
+    #map {
+      width: 100%;
+      height: 62vh;
+      min-height: 360px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      z-index: 1;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      margin-top: 10px;
+      color: var(--muted);
+    }
+    .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+
+    /* Кастомные пины карты */
+    .custom-pin {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 12px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+    }
+
+    /* Нижняя навигация */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 70px;
+      background: rgba(15, 23, 42, 0.97);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 1000;
+    }
+    .nav-btn {
+      background: transparent;
+      color: var(--muted);
+      border-radius: 0;
+      flex-direction: column;
+      font-size: 11px;
+      gap: 4px;
+      padding: 6px 2px;
+    }
+    .nav-btn.active { color: var(--primary); }
+    .nav-icon { font-size: 19px; line-height: 1; }
+
+    /* Модальное окно */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      z-index: 1100;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card);
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 18px 18px 0 0;
+      padding: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .toast {
+      position: fixed;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #10b981;
+      color: #052e16;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      z-index: 2000;
+      display: none;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🛠️ СервисМастер <span style="color:var(--primary)">ИИ</span></h1>
+  <span class="badge-base">📍 Воронеж, Донбасская 1</span>
+</header>
+
+<div id="toast" class="toast"></div>
+
+<div class="container">
+
+  <!-- ВКЛАДКА 1: ПРИЁМ ЗВОНКА И ИИ-АНАЛИЗ -->
+  <section id="tab-call" class="tab-page active">
+    <div class="card">
+      <div class="card-title">
+        <span>📞 Приём звонка со стационарного</span>
+        <span id="rec-status" style="font-size:11px; color:var(--muted);">Готов</span>
+      </div>
+
+      <button id="btn-record" class="record-btn" onclick="toggleRecording()">
+        🎙️ Начать запись разговора (громкая связь)
+      </button>
+
+      <div style="display:flex; gap:8px; margin-top:10px;">
+        <button class="btn-ghost btn-sm" style="flex:1" onclick="simulateCall('paid')">
+          🧪 Тест: Платная
+        </button>
+        <button class="btn-ghost btn-sm" style="flex:1" onclick="simulateCall('warranty')">
+          🧪 Тест: Гарантия
+        </button>
+      </div>
+
+      <label>Стенограмма разговора (автозаполнение с микрофона или ручной ввод):</label>
+      <textarea id="transcript" placeholder="Здесь появится текст разговора... Например: «Здравствуйте, холодильник Haier не морозит, модель HRF-236, дата продажи 15.05.2025, адрес Плехановская 42...»"></textarea>
+
+      <button class="btn-primary" style="margin-top:10px;" onclick="analyzeCall()">
+        🧠 Анализировать разговор и определить статус
+      </button>
+    </div>
+
+    <!-- Блок подтверждения распознанной заявки -->
+    <div id="draft-card" class="card" style="display:none; border: 1px solid var(--primary);">
+      <div class="card-title">
+        <span>✅ Подтверждение заявки мастером</span>
+        <span id="draft-badge" class="pill pill-unknown">Не определено</span>
+      </div>
+
+      <div id="ai-reason" style="font-size:12px; color:#cbd5e1; background:var(--bg); padding:8px 10px; border-radius:8px; margin-bottom:10px;"></div>
+
+      <label>Статус заявки (подтвердите или скорректируйте):</label>
+      <div class="grid-2">
