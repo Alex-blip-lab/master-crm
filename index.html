@@ -656,12 +656,159 @@
     saveState(); showToast("Статус обновлён");
   }
 
-  function initMap() {
-    if (map) { map.invalidateSize(); return; }
-    map = L.map("map").setView(new Array(state.settings.baseLat, state.settings.baseLng), 12);
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(map);
+   function initMap() {
+    refreshMapRoute(false);
   }
 
   async function refreshMapRoute(force) {
-    if (!map) initMap();
-    mapLayers.forEach(l => map.removeLayer(l)); mapLayers = new Array();
+    const mapBox = document.getElementById("map");
+    const active = state.orders.filter(o => o.status !== "closed");
+
+    for (let i = 0; i < active.length; i++) {
+      const o = active.at(i);
+      if ((!o.lat || !o.lng) || force) {
+        const c = await geocodeVoronezh(o.address);
+        if (c) { o.lat = c.lat; o.lng = c.lng; }
+      }
+    }
+    if (force) saveState();
+
+    const valid = active.filter(o => o.lat && o.lng);
+    const centerLat = valid.length ? valid.at(0).lat : state.settings.baseLat;
+    const centerLng = valid.length ? valid.at(0).lng : state.settings.baseLng;
+    const d = 0.035;
+    const bbox = (centerLng - d) + "%2C" + (centerLat - d) + "%2C" + (centerLng + d) + "%2C" + (centerLat + d);
+
+    let html = '<iframe style="width:100%;height:260px;border:0;border-radius:10px;" src="https://openstreetmap.org' + bbox + '&layer=mapnik&marker=' + centerLat + '%2C' + centerLng + '"></iframe>';
+
+    html += '<div style="margin-top:8px;display:flex;flex-direction:column;gap:6px;">';
+    html += '<div style="padding:8px;background:#f3e8ff;border-radius:8px;font-size:12px;color:#581c87;"><b>★ СТАРТ:</b> ' + escapeHtml(state.settings.baseAddress) + '</div>';
+
+    valid.forEach((o, idx) => {
+      const isWork = o.status === "in_work";
+      const isWar = o.type === "warranty";
+      const bg = isWork ? "#fef3c7" : isWar ? "#e0f2fe" : "#d1fae5";
+      const col = isWork ? "#92400e" : isWar ? "#075985" : "#065f46";
+      const tag = isWork ? "В РАБОТЕ" : isWar ? "ГАРАНТИЯ" : "ПЛАТНАЯ";
+      html += '<div onclick="openOrderModal(\'' + o.id + '\', false)" style="padding:8px 10px;background:' + bg + ';color:' + col + ';border-radius:8px;font-size:12px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;">' +
+        '<span><b>#' + (idx + 1) + ' [' + tag + ']</b> ' + escapeHtml(o.address) + '</span><span>✏️</span></div>';
+    });
+
+    if (valid.length > 0) {
+      const routeCoords = new Array(state.settings.baseLat + "," + state.settings.baseLng)
+        .concat(valid.map(o => o.lat + "," + o.lng)).join("~");
+      html += '<a href="https://yandex.ru' + routeCoords + '&rtt=auto" target="_blank" style="text-align:center;padding:11px;background:#2563eb;color:#fff;border-radius:10px;text-decoration:none;font-weight:700;font-size:13px;margin-top:4px;">🧭 Построить полный маршрут по всем точкам (' + valid.length + ')</a>';
+    }
+    html += '</div>';
+
+    mapBox.style.height = "auto";
+    mapBox.innerHTML = html;
+    document.getElementById("route-summary").innerHTML = active.length === 0
+      ? "Активных заявок нет. База: <b>Донбасская, 1</b>."
+      : "На маршруте: <b>" + valid.length + " из " + active.length + "</b> заявок (закрытые скрыты).";
+  }
+
+  function openOrderModal(id, presetClose) {
+    const o = state.orders.find(x => x.id === id); if (!o) return;
+    document.getElementById("m-id").value = o.id;
+    document.getElementById("m-title").textContent = "Заявка: " + (o.address || "Новая");
+    document.getElementById("m-type").value = o.type;
+    document.getElementById("m-status").value = presetClose ? "closed" : o.status;
+    document.getElementById("m-phone").value = o.phone || "";
+    document.getElementById("m-time").value = o.visitTime || "";
+    document.getElementById("m-address").value = o.address || "";
+    document.getElementById("m-model").value = o.model || "";
+    document.getElementById("m-sale-date").value = o.saleDate || "";
+    document.getElementById("m-diag-price").value = o.diagPrice || "";
+    document.getElementById("m-serial").value = o.serial || "";
+    document.getElementById("m-issue").value = o.issue || "";
+    document.getElementById("m-work-done").value = o.workDone || "";
+    document.getElementById("m-total").value = o.totalPrice || (presetClose && o.type === "paid" ? o.diagPrice : "");
+    document.getElementById("m-parts-cost").value = o.partsCost || "";
+    toggleModalFields(); document.getElementById("order-modal").classList.add("open");
+  }
+
+  function openManualNew() {
+    const id = Date.now().toString();
+    state.orders.push({ id, createdAt: Date.now(), type: "paid", status: "queued", phone: "", visitTime: "", address: "", model: "", saleDate: "", diagPrice: 1000, issue: "", serial: "", workDone: "", totalPrice: 0, partsCost: 0, lat: null, lng: null });
+    saveState(); openOrderModal(id, false);
+  }
+
+  function toggleModalFields() {
+    const t = document.getElementById("m-type").value;
+    document.getElementById("m-wrap-sale").style.display = t === "warranty" ? "block" : "none";
+    document.getElementById("m-wrap-serial").style.display = t === "warranty" ? "block" : "none";
+    document.getElementById("m-wrap-diag").style.display = t === "paid" ? "block" : "none";
+    document.getElementById("m-wrap-money").style.display = t === "paid" ? "grid" : "none";
+  }
+
+  async function saveModalOrder() {
+    const o = state.orders.find(x => x.id === document.getElementById("m-id").value); if (!o) return;
+    const oldAddr = o.address;
+    o.type = document.getElementById("m-type").value; o.status = document.getElementById("m-status").value;
+    o.phone = document.getElementById("m-phone").value.trim(); o.visitTime = document.getElementById("m-time").value.trim();
+    o.address = document.getElementById("m-address").value.trim(); o.model = document.getElementById("m-model").value.trim();
+    o.saleDate = document.getElementById("m-sale-date").value.trim(); o.diagPrice = Number(document.getElementById("m-diag-price").value) || 0;
+    o.serial = document.getElementById("m-serial").value.trim(); o.issue = document.getElementById("m-issue").value.trim();
+    o.workDone = document.getElementById("m-work-done").value.trim(); o.totalPrice = Number(document.getElementById("m-total").value) || 0;
+    o.partsCost = Number(document.getElementById("m-parts-cost").value) || 0;
+    if (o.address && (o.address !== oldAddr || !o.lat)) { const c = await geocodeVoronezh(o.address); if (c) { o.lat = c.lat; o.lng = c.lng; } }
+    closeModal(); saveState(); refreshMapRoute(false); showToast("Сохранено!");
+  }
+
+  function deleteOrder() {
+    state.orders = state.orders.filter(x => x.id !== document.getElementById("m-id").value);
+    closeModal(); saveState(); refreshMapRoute(false); showToast("Удалено", "#ef4444");
+  }
+
+  function closeModal() { document.getElementById("order-modal").classList.remove("open"); }
+  function openExternalNav() { const a = document.getElementById("m-address").value.trim(); if (a) window.open("https://yandex.ru" + encodeURIComponent("Воронеж, " + a), "_blank"); }
+  function copyClientReport() {
+    navigator.clipboard.writeText("Отчёт о ремонте: " + document.getElementById("m-model").value + "\nАдрес: " + document.getElementById("m-address").value + "\nРаботы: " + (document.getElementById("m-work-done").value || "Диагностика"));
+    showToast("Отчёт скопирован!");
+  }
+
+  async function runAiDiagnostic() {
+    const q = document.getElementById("diag-query").value.trim(), box = document.getElementById("diag-result");
+    if (!q) { showToast("Введите модель и симптомы", "#f59e0b"); return; }
+    box.style.display = "block";
+    if (!state.settings.apiKey) {
+      box.textContent = "📋 Чек-лист по «" + q + "»:\n1. Проверить питание и модуль управления.\n2. Холодильник: ТЭН оттайки (200-400 Ом), датчик испарителя (5-10 кОм), компрессор и контур.\n3. Стиральная машина: помпа, прессостат, ТЭН на пробой, щётки/тахо.\n💡 Добавьте API-ключ ниже для точных кодов ошибок.";
+      return;
+    }
+    box.textContent = "⏳ Запрос к ИИ...";
+    try {
+      const resp = await fetch("https://openrouter.ai", {
+        method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + state.settings.apiKey },
+        body: JSON.stringify({ model: state.settings.model || "openai/gpt-4o-mini", messages: new Array({ role: "user", content: "Кратко как мастеру: причины и проверка для " + q }) })
+      });
+      const data = await resp.json();
+      box.textContent = (data.choices && data.choices.at(0) && data.choices.at(0).message.content) || "Нет ответа.";
+    } catch (e) { box.textContent = "Ошибка: " + e.message; }
+  }
+
+  async function saveSettings() {
+    const nb = document.getElementById("cfg-base").value.trim() || DEFAULT_BASE.address;
+    state.settings.apiKey = document.getElementById("cfg-apikey").value.trim();
+    state.settings.model = document.getElementById("cfg-model").value.trim() || "openai/gpt-4o-mini";
+    if (nb !== state.settings.baseAddress) { state.settings.baseAddress = nb; const c = await geocodeVoronezh(nb); if (c) { state.settings.baseLat = c.lat; state.settings.baseLng = c.lng; } }
+    saveState(); showToast("Настройки сохранены");
+  }
+
+  function exportBackup() {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(new Array(JSON.stringify(state, null, 2)), { type: "application/json" }));
+    a.download = "master-voronezh.json"; a.click();
+  }
+
+  function importBackup(e) {
+    const f = e.target.files && e.target.files.item(0); if (!f) return;
+    const r = new FileReader();
+    r.onload = (ev) => { try { const p = JSON.parse(ev.target.result); if (p.orders) { state = p; saveState(); showToast("База загружена!"); } } catch (err) { showToast("Ошибка JSON", "#ef4444"); } };
+    r.readAsText(f);
+  }
+
+  function escapeHtml(s) { return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
+</script>
+</body>
+</html>
