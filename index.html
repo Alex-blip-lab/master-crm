@@ -1,677 +1,146 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#ffffff" />
-  <title>СервисМастер ИИ — Воронеж</title>
-  <link rel="stylesheet" href="https://jsdelivr.net" />
-  <script src="https://jsdelivr.net"></script>
-  <style>
-    :root {
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --card-2: #eef2f6;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #dbe2ea;
-      --primary: #2563eb;
-      --paid: #10b981;
-      --warranty: #0284c7;
-      --work: #f59e0b;
-      --danger: #ef4444;
-    }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 84px;
-    }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 900;
-      background: #ffffff;
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    }
-    header h1 { margin: 0; font-size: 17px; font-weight: 700; color: #0f172a; }
-    .badge-base {
-      font-size: 11px;
-      background: var(--card-2);
-      color: #334155;
-      padding: 4px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      font-weight: 600;
-    }
-    .container { padding: 14px; max-width: 720px; margin: 0 auto; }
-    .tab-page { display: none; }
-    .tab-page.active { display: block; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-    }
-    .card-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      margin: 0 0 10px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    button {
-      font-family: inherit;
-      border: none;
-      border-radius: 10px;
-      padding: 11px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-    button:active { transform: scale(0.98); }
-    button:disabled { opacity: 0.4; cursor: not-allowed; }
-    .btn-primary { background: var(--primary); color: #ffffff; width: 100%; }
-    .btn-paid { background: var(--paid); color: #ffffff; }
-    .btn-warranty { background: var(--warranty); color: #ffffff; }
-    .btn-work { background: var(--work); color: #ffffff; }
-    .btn-danger { background: var(--danger); color: #ffffff; }
-    .btn-ghost { background: var(--card-2); color: #1e293b; border: 1px solid var(--border); }
-    .btn-sm { padding: 7px 10px; font-size: 12px; border-radius: 8px; }
-    .record-btn {
-      width: 100%;
-      padding: 18px;
-      font-size: 16px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: #ffffff;
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
-    }
-    .record-btn.recording {
-      background: linear-gradient(135deg, #dc2626, #b91c1c);
-      animation: pulse 1.3s infinite;
-    }
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
-      70% { box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
-    }
-    label { display: block; font-size: 12px; font-weight: 600; color: #475569; margin: 8px 0 4px; }
-    input, textarea, select {
-      width: 100%;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      color: #0f172a;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 14px;
-      font-family: inherit;
-    }
-    textarea { resize: vertical; min-height: 76px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .pill {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-    .pill-paid { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
-    .pill-warranty { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
-    .pill-work { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
-    .pill-unknown { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
-    .order-item {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-left: 5px solid var(--paid);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-    .order-item.warranty { border-left-color: var(--warranty); }
-    .order-item.in_work { border-left-color: var(--work); background: #fffbeb; }
-    .order-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .order-num { background: var(--card-2); color: #0f172a; font-weight: 800; padding: 2px 8px; border-radius: 6px; font-size: 13px; }
-    .order-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-    #map { width: 100%; height: 56vh; min-height: 340px; border-radius: 14px; border: 1px solid var(--border); z-index: 1; }
-    .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; margin-top: 10px; color: #475569; }
-    .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; margin-right: 4px; }
-    .custom-pin {
-      display: flex; align-items: center; justify-content: center;
-      color: #fff; font-weight: 800; font-size: 12px;
-      border-radius: 50%; border: 2px solid #fff; box-shadow: 0 3px 10px rgba(0,0,0,0.4);
-    }
-    .pin-new { animation: pulse 1.2s infinite; border: 3px solid #fde047 !important; }
-    nav.bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; height: 70px;
-      background: #ffffff; border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(4, 1fr); z-index: 1000;
-    }
-    .nav-btn { background: transparent; color: var(--muted); border-radius: 0; flex-direction: column; font-size: 11px; gap: 4px; padding: 6px 2px; }
-    .nav-btn.active { color: var(--primary); font-weight: 700; }
-    .nav-icon { font-size: 19px; line-height: 1; }
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
-      z-index: 1100; display: none; align-items: flex-end; justify-content: center;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: #ffffff; color: #0f172a; width: 100%; max-width: 720px;
-      max-height: 90vh; overflow-y: auto; border-radius: 18px 18px 0 0; padding: 16px;
-    }
-    .toast {
-      position: fixed; top: 64px; left: 50%; transform: translateX(-50%);
-      background: #10b981; color: #ffffff; font-weight: 700; padding: 9px 16px;
-      border-radius: 999px; font-size: 13px; z-index: 2000; display: none;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>СервисМастер ИИ</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f4f6f9;color:#0f172a;padding-bottom:78px}
+header{position:sticky;top:0;z-index:90;background:#fff;border-bottom:1px solid #dbe2ea;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+header h1{margin:0;font-size:16px}
+.b-base{font-size:11px;background:#eef2f6;padding:4px 8px;border-radius:6px;font-weight:600;color:#334155}
+.wrap{padding:12px;max-width:680px;margin:0 auto}
+.page{display:none}.page.active{display:block}
+.card{background:#fff;border:1px solid #dbe2ea;border-radius:14px;padding:13px;margin-bottom:11px;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+.ctitle{font-size:12px;font-weight:700;color:#64748b;text-transform:uppercase;margin-bottom:8px;display:flex;justify-content:space-between}
+button{font-family:inherit;border:0;border-radius:10px;padding:11px 13px;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+button:disabled{opacity:.35}
+.bp{background:#2563eb;color:#fff;width:100%}
+.bg{background:#10b981;color:#fff}
+.bw{background:#0284c7;color:#fff}
+.bo{background:#f59e0b;color:#fff}
+.bd{background:#ef4444;color:#fff}
+.bgh{background:#eef2f6;color:#1e293b;border:1px solid #dbe2ea}
+.bsm{padding:6px 9px;font-size:12px;border-radius:8px}
+.rec{width:100%;padding:16px;font-size:15px;border-radius:13px;background:#2563eb;color:#fff}
+.rec.on{background:#dc2626}
+label{display:block;font-size:12px;font-weight:600;color:#475569;margin:7px 0 3px}
+input,textarea,select{width:100%;background:#fff;border:1px solid #cbd5e1;color:#0f172a;border-radius:9px;padding:9px 11px;font-size:14px;font-family:inherit}
+textarea{min-height:68px;resize:vertical}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pill{padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700}
+.pp{background:#d1fae5;color:#065f46}.pw{background:#e0f2fe;color:#075985}.po{background:#fef3c7;color:#92400e}.pu{background:#f1f5f9;color:#475569}
+.item{background:#fff;border:1px solid #dbe2ea;border-left:5px solid #10b981;border-radius:11px;padding:11px;margin-bottom:9px}
+.item.w{border-left-color:#0284c7}.item.wk{border-left-color:#f59e0b;background:#fffbeb}
+nav{position:fixed;bottom:0;left:0;right:0;height:66px;background:#fff;border-top:1px solid #dbe2ea;display:grid;grid-template-columns:repeat(4,1fr);z-index:100}
+.nb{background:0;color:#64748b;border-radius:0;flex-direction:column;font-size:11px;gap:3px;padding:5px}
+.nb.active{color:#2563eb;font-weight:700}
+.mb{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:200;display:none;align-items:flex-end;justify-content:center}
+.mb.open{display:flex}
+.md{background:#fff;width:100%;max-width:680px;max-height:90vh;overflow-y:auto;border-radius:16px 16px 0 0;padding:15px}
+.toast{position:fixed;top:58px;left:50%;transform:translateX(-50%);background:#10b981;color:#fff;font-weight:700;padding:8px 15px;border-radius:99px;font-size:13px;z-index:300;display:none}
+</style>
 </head>
 <body>
-<header>
-  <h1>🛠️ СервисМастер <span style="color:var(--primary)">ИИ</span></h1>
-  <span class="badge-base">📍 Воронеж, Донбасская 1</span>
-</header>
+<header><h1>🛠️ СервисМастер <span style="color:#2563eb">ИИ</span></h1><span class="b-base">📍 Воронеж, Донбасская 1</span></header>
 <div id="toast" class="toast"></div>
-<div class="container">
-  <section id="tab-call" class="tab-page active">
-    <div class="card">
-      <div class="card-title">
-        <span>📞 Запись звонка и авторазбор</span>
-        <span id="rec-status" style="font-size:11px; color:var(--muted);">Ожидание</span>
-      </div>
-      <button id="btn-record" class="record-btn" onclick="toggleRecording()">
-        🎙️ Начать запись разговора
-      </button>
-      <div style="display:flex; gap:8px; margin-top:10px;">
-        <button class="btn-ghost btn-sm" style="flex:1" onclick="simulateCall('paid')">🧪 Тест: Платная</button>
-        <button class="btn-ghost btn-sm" style="flex:1" onclick="simulateCall('warranty')">🧪 Тест: Гарантия</button>
-        <button class="btn-ghost btn-sm" onclick="clearTranscript()">🧹</button>
-      </div>
-      <label>Живая стенограмма разговора (пишет, пока не остановите вручную):</label>
-      <textarea id="transcript" oninput="liveAnalyze()" placeholder="Говорите по громкой связи — поля ниже начнут заполняться автоматически..."></textarea>
-    </div>
-
-    <div id="draft-card" class="card" style="border: 2px solid var(--primary);">
-      <div class="card-title">
-        <span>📋 Карточка заявки (автозаполнение)</span>
-        <span id="draft-badge" class="pill pill-unknown">Определение...</span>
-      </div>
-      <div id="ai-reason" style="font-size:12px; color:#1e293b; background:var(--bg); border:1px solid var(--border); padding:8px 10px; border-radius:8px; margin-bottom:10px;">
-        Начните запись разговора или нажмите «Тест» для проверки.
-      </div>
-      <div class="grid-2">
-        <button id="pick-paid" class="btn-ghost" onclick="setDraftType('paid')">🟢 Платная</button>
-        <button id="pick-warranty" class="btn-ghost" onclick="setDraftType('warranty')">🔵 Гарантия</button>
-      </div>
-      <div class="grid-2">
-        <div>
-          <label>Тип техники</label>
-          <select id="d-category">
-            <option value="Холодильник">Холодильник</option>
-            <option value="Стиральная машина">Стиральная машина</option>
-            <option value="Посудомоечная машина">Посудомоечная машина</option>
-            <option value="Варочная панель">Варочная панель</option>
-            <option value="Духовой шкаф">Духовой шкаф</option>
-          </select>
-        </div>
-        <div>
-          <label>Марка (Бренд)</label>
-          <input id="d-brand" placeholder="Haier, Bosch, Indesit..." />
-        </div>
-      </div>
-      <div class="grid-2">
-        <div>
-          <label>Модель техники</label>
-          <input id="d-model" placeholder="Модель (напр. HRF-236)" />
-        </div>
-        <div id="wrap-year">
-          <label>Год выпуска / Чек / Шильдик</label>
-          <input id="d-year" placeholder="2025 г. / чек / шильдик" />
-        </div>
-        <div id="wrap-diag-price" style="display:none;">
-          <label>Выезд и диагностика (₽)</label>
-          <input id="d-diag-price" type="number" placeholder="1000" />
-        </div>
-      </div>
-      <label>Заявленная неисправность</label>
-      <textarea id="d-issue" style="min-height:54px;" placeholder="Что сломалось со слов клиента..."></textarea>
-      <label>Адрес клиента (Воронеж)</label>
-      <input id="d-address" placeholder="Улица, дом, квартира" />
-      <div class="grid-2">
-        <div>
-          <label>Телефон клиента</label>
-          <input id="d-phone" placeholder="+7 (900) 000-00-00" />
-        </div>
-        <div>
-          <label>День визита</label>
-          <input id="d-day" placeholder="Сегодня / Завтра / Дата" />
-        </div>
-      </div>
-      <label>Время визита</label>
-      <input id="d-time" type="time" />
-      <button class="btn-primary" style="margin-top:12px; background:var(--paid); color:#ffffff;" onclick="confirmAndEnqueue()">
-        📥 Подтвердить статус и поставить в очередь
-      </button>
-    </div>
-  </section>
-  <section id="tab-queue" class="tab-page">
-    <div class="card" style="padding:10px 14px; display:flex; justify-content:space-between; align-items:center;">
-      <div>
-        <div style="font-size:13px; font-weight:700;">Активная очередь выполнения</div>
-        <div style="font-size:11px; color:var(--muted);">Маршрут строится сверху вниз</div>
-      </div>
-      <button class="btn-ghost btn-sm" onclick="openManualNew()">+ Вручную</button>
-    </div>
-    <div id="queue-list"></div>
-    <div class="card" style="margin-top:16px;">
-      <div class="card-title">
-        <span>🏁 Закрытые заявки (<span id="closed-count">0</span>)</span>
-        <span style="font-size:11px; font-weight:400;">Скрыты с карты</span>
-      </div>
-      <div id="closed-list"></div>
-    </div>
-  </section>
-
-  <section id="tab-map" class="tab-page">
-    <div class="card" style="padding:10px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <span style="font-size:13px; font-weight:700;">🗺️ Маршрут от ул. Донбасская, 1</span>
-        <button class="btn-ghost btn-sm" onclick="refreshMapRoute(true)">🔄 Обновить точки</button>
-      </div>
-      <div id="map"></div>
-      <div id="route-summary" style="font-size:12px; color:#1e293b; margin-top:8px; background:var(--bg); border:1px solid var(--border); padding:8px 10px; border-radius:8px;"></div>
-      <div id="map-route-btn-box" style="margin-top:8px;"></div>
-      <div class="legend">
-        <span><i class="dot" style="background:#a855f7;"></i>База</span>
-        <span><i class="dot" style="background:#10b981;"></i>Платная</span>
-        <span><i class="dot" style="background:#0284c7;"></i>Гарантия</span>
-        <span><i class="dot" style="background:#f59e0b;"></i>В работе</span>
-      </div>
-    </div>
-  </section>
-
-  <section id="tab-tools" class="tab-page">
-    <div class="card">
-      <div class="card-title">💰 Финансы и статистика</div>
-      <div class="grid-2">
-        <div style="background:var(--bg); border:1px solid var(--border); padding:10px; border-radius:10px;">
-          <div style="font-size:11px; color:var(--muted);">Частные (выручка)</div>
-          <div id="stat-paid" style="font-size:18px; font-weight:800; color:var(--paid);">0 ₽</div>
-        </div>
-        <div style="background:var(--bg); border:1px solid var(--border); padding:10px; border-radius:10px;">
-          <div style="font-size:11px; color:var(--muted);">Гарантия АСЦ (актов)</div>
-          <div id="stat-warranty" style="font-size:18px; font-weight:800; color:var(--warranty);">0 шт.</div>
-        </div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-title">⚙️ Настройки ИИ и базы</div>
-      <label>Базовый адрес старта (Воронеж):</label>
-      <input id="cfg-base" value="Воронеж, ул. Донбасская, 1" />
-      <label>OpenRouter API Key (необязательно):</label>
-      <input id="cfg-apikey" type="password" placeholder="sk-or-v1-..." />
-      <label>Модель ИИ:</label>
-      <input id="cfg-model" value="openai/gpt-4o-mini" />
-      <button class="btn-primary" style="margin-top:10px;" onclick="saveSettings()">💾 Сохранить настройки</button>
-      <div class="grid-2" style="margin-top:12px;">
-        <button class="btn-ghost btn-sm" onclick="exportBackup()">📤 Скачать JSON</button>
-        <button class="btn-ghost btn-sm" onclick="document.getElementById('import-file').click()">📥 Загрузить JSON</button>
-        <input id="import-file" type="file" accept=".json" style="display:none" onchange="importBackup(event)" />
-      </div>
-    </div>
-  </section>
+<div class="wrap">
+<section id="p-call" class="page active">
+<div class="card">
+<div class="ctitle"><span>📞 Запись звонка</span><span id="rst">Ожидание</span></div>
+<button id="brec" class="rec" onclick="togRec()">🎙️ Начать запись разговора</button>
+<div style="display:flex;gap:6px;margin-top:8px">
+<button class="bgh bsm" style="flex:1" onclick="sim('paid')">🧪 Тест: Платная</button>
+<button class="bgh bsm" style="flex:1" onclick="sim('warranty')">🧪 Тест: Гарантия</button>
+<button class="bgh bsm" onclick="clr()">🧹</button>
 </div>
-
-<div id="order-modal" class="modal-backdrop">
-  <div class="modal">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h3 id="m-title" style="margin:0; font-size:16px;">Карточка заявки</h3>
-      <button class="btn-ghost btn-sm" onclick="closeModal()">✕</button>
-    </div>
-    <input type="hidden" id="m-id" />
-    <div class="grid-2">
-      <div><label>Тип заявки</label><select id="m-type" onchange="toggleModalFields()"><option value="paid">🟢 Платная</option><option value="warranty">🔵 Гарантия</option></select></div>
-      <div><label>Статус</label><select id="m-status"><option value="queued">В очереди</option><option value="in_work">🟠 В работе</option><option value="closed">🏁 Закрыта</option></select></div>
-    </div>
-    <div class="grid-2">
-      <div><label>Тип техники</label><select id="m-category"><option value="Холодильник">Холодильник</option><option value="Стиральная машина">Стиральная машина</option><option value="Посудомоечная машина">Посудомоечная машина</option><option value="Варочная панель">Варочная панель</option><option value="Духовой шкаф">Духовой шкаф</option></select></div>
-      <div><label>Марка</label><input id="m-brand" /></div>
-    </div>
-    <div class="grid-2">
-      <div><label>Модель</label><input id="m-model" /></div>
-      <div id="m-wrap-year"><label>Год / Чек / Шильдик</label><input id="m-year" /></div>
-      <div id="m-wrap-diag"><label>Выезд и диагностика (₽)</label><input id="m-diag-price" type="number" /></div>
-    </div>
-    <label>Адрес</label><input id="m-address" />
-    <div class="grid-2">
-      <div><label>Телефон</label><input id="m-phone" /></div>
-      <div><label>День визита</label><input id="m-day" /></div>
-    </div>
-    <label>Время визита</label><input id="m-time" type="time" />
-    <label>Неисправность</label><textarea id="m-issue" style="min-height:50px;"></textarea>
-    <label>Выполненные работы</label><textarea id="m-work-done" style="min-height:50px;"></textarea>
-    <div id="m-wrap-money" class="grid-2">
-      <div><label>Итого (₽)</label><input id="m-total" type="number" /></div>
-      <div><label>Запчасти (₽)</label><input id="m-parts-cost" type="number" /></div>
-    </div>
-    <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
-      <button class="btn-primary" onclick="saveModalOrder()">💾 Сохранить</button>
-      <div class="grid-2">
-        <button class="btn-ghost btn-sm" onclick="openExternalNav()">🧭 В навигатор</button>
-        <button class="btn-ghost btn-sm" onclick="copyClientReport()">📋 Отчёт</button>
-      </div>
-      <button class="btn-danger btn-sm" onclick="deleteOrder()">🗑️ Удалить</button>
-    </div>
-  </div>
+<label>Живая стенограмма (пишет до ручной остановки):</label>
+<textarea id="tr" oninput="live()" placeholder="Говорите по громкой связи..."></textarea>
 </div>
-
-<nav class="bottom-nav">
-  <button class="nav-btn active" data-tab="tab-call" onclick="switchTab('tab-call')"><span class="nav-icon">📞</span><span>Звонок ИИ</span></button>
-  <button class="nav-btn" data-tab="tab-queue" onclick="switchTab('tab-queue')"><span class="nav-icon">📋</span><span>Очередь (<span id="nav-q-count">0</span>)</span></button>
-  <button class="nav-btn" data-tab="tab-map" onclick="switchTab('tab-map')"><span class="nav-icon">🗺️</span><span>Карта</span></button>
-  <button class="nav-btn" data-tab="tab-tools" onclick="switchTab('tab-tools')"><span class="nav-icon">🧰</span><span>Касса</span></button>
+<div class="card" style="border:2px solid #2563eb">
+<div class="ctitle"><span>📋 Автозаполнение заявки</span><span id="dbadge" class="pill pu">Определение...</span></div>
+<div id="aireason" style="font-size:12px;background:#f4f6f9;padding:7px 9px;border-radius:8px;margin-bottom:8px">Начните запись или нажмите «Тест».</div>
+<div class="g2">
+<button id="ppaid" class="bgh" onclick="setType('paid')">🟢 Платная</button>
+<button id="pwar" class="bgh" onclick="setType('warranty')">🔵 Гарантия</button>
+</div>
+<div class="g2">
+<div><label>Тип техники</label><select id="dcat"><option>Холодильник</option><option>Стиральная машина</option><option>Посудомоечная машина</option><option>Варочная панель</option><option>Духовой шкаф</option></select></div>
+<div><label>Марка</label><input id="dbrand" placeholder="Haier, Bosch, Indesit"></div>
+</div>
+<div class="g2">
+<div><label>Модель</label><input id="dmodel" placeholder="HRF-236"></div>
+<div id="wyear"><label>Год / Чек / Шильдик</label><input id="dyear" placeholder="2025 г., чек, шильдик"></div>
+<div id="wprice" style="display:none"><label>Выезд и диагностика (₽)</label><input id="dprice" type="number" placeholder="1000"></div>
+</div>
+<label>Заявленная неисправность</label><textarea id="dissue" style="min-height:48px"></textarea>
+<label>Адрес клиента (Воронеж)</label><input id="daddr" placeholder="Улица, дом">
+<div class="g2">
+<div><label>Телефон</label><input id="dphone" placeholder="+7 900 000-00-00"></div>
+<div><label>День визита</label><input id="dday" placeholder="Сегодня / Завтра"></div>
+</div>
+<label>Время визита</label><input id="dtime" type="time">
+<button class="bp" style="margin-top:11px;background:#10b981" onclick="addOrder()">📥 Подтвердить и поставить в очередь</button>
+</div>
+</section>
+<section id="p-q" class="page">
+<div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:10px 13px">
+<b>Очередь выполнения</b><button class="bgh bsm" onclick="newMan()">+ Вручную</button>
+</div>
+<div id="qlist"></div>
+<div class="card"><div class="ctitle"><span>🏁 Закрытые (<span id="ccnt">0</span>)</span><span>Скрыты с карты</span></div><div id="clist"></div></div>
+</section>
+<section id="p-map" class="page">
+<div class="card" style="padding:10px">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+<b style="font-size:13px">🗺️ Карта маршрута (Донбасская, 1)</b>
+<button class="bgh bsm" onclick="drawMap(1)">🔄 Обновить</button>
+</div>
+<div id="mapbox"></div>
+<div id="msum" style="font-size:12px;margin-top:8px;background:#f4f6f9;padding:8px;border-radius:8px"></div>
+</div>
+</section>
+<section id="p-set" class="page">
+<div class="card"><div class="ctitle">💰 Статистика</div><div class="g2">
+<div style="background:#f4f6f9;padding:10px;border-radius:9px"><div style="font-size:11px;color:#64748b">Частные</div><b id="spaid" style="font-size:17px;color:#10b981">0 ₽</b></div>
+<div style="background:#f4f6f9;padding:10px;border-radius:9px"><div style="font-size:11px;color:#64748b">Гарантия</div><b id="swar" style="font-size:17px;color:#0284c7">0 шт.</b></div>
+</div></div>
+<div class="card"><div class="ctitle">⚙️ Настройки ИИ</div>
+<label>OpenRouter API Key (необязательно):</label><input id="ckey" type="password" placeholder="sk-or-v1-...">
+<button class="bp" style="margin-top:9px" onclick="saveCfg()">💾 Сохранить</button>
+</div>
+</section>
+</div>
+<div id="modal" class="mb"><div class="md">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b id="mtitle">Заявка</b><button class="bgh bsm" onclick="cMod()">✕</button></div>
+<input type="hidden" id="mid">
+<div class="g2">
+<div><label>Тип</label><select id="mtype"><option value="paid">🟢 Платная</option><option value="warranty">🔵 Гарантия</option></select></div>
+<div><label>Статус</label><select id="mstatus"><option value="queued">В очереди</option><option value="in_work">🟠 В работе</option><option value="closed">🏁 Закрыта</option></select></div>
+</div>
+<div class="g2">
+<div><label>Техника</label><select id="mcat"><option>Холодильник</option><option>Стиральная машина</option><option>Посудомоечная машина</option><option>Варочная панель</option><option>Духовой шкаф</option></select></div>
+<div><label>Марка</label><input id="mbrand"></div>
+</div>
+<div class="g2"><div><label>Модель</label><input id="mmodel"></div><div><label>Год/Чек/Шильдик</label><input id="myear"></div></div>
+<label>Адрес</label><input id="maddr">
+<div class="g2"><div><label>Телефон</label><input id="mphone"></div><div><label>День / Время</label><input id="mday"></div></div>
+<label>Неисправность</label><textarea id="missue" style="min-height:46px"></textarea>
+<label>Выполненные работы</label><textarea id="mwork" style="min-height:46px"></textarea>
+<div class="g2"><div><label>Диагностика (₽)</label><input id="mdiag" type="number"></div><div><label>Итого (₽)</label><input id="mtot" type="number"></div></div>
+<div style="display:flex;flex-direction:column;gap:7px;margin-top:11px">
+<button class="bp" onclick="sMod()">💾 Сохранить</button>
+<button class="bd bsm" onclick="dMod()">🗑️ Удалить</button>
+</div>
+</div></div>
+<nav>
+<button class="nb active" data-p="p-call" onclick="go('p-call')">📞<span>Звонок</span></button>
+<button class="nb" data-p="p-q" onclick="go('p-q')">📋<span>Очередь (<b id="qcnt">0</b>)</span></button>
+<button class="nb" data-p="p-map" onclick="go('p-map')">🗺️<span>Карта</span></button>
+<button class="nb" data-p="p-set" onclick="go('p-set')">🧰<span>Касса</span></button>
 </nav>
 <script>
-  const DEFAULT_BASE = { address: "Воронеж, ул. Донбасская, 1", lat: 51.66855, lng: 39.18525 };
-  let state = {
-    orders: new Array(),
-    settings: { baseAddress: DEFAULT_BASE.address, baseLat: DEFAULT_BASE.lat, baseLng: DEFAULT_BASE.lng, apiKey: "", model: "openai/gpt-4o-mini" }
-  };
-  let draftType = "unknown";
-  let recognition = null;
-  let shouldRecord = false;
-  let liveTimer = null;
-  let map = null;
-  let mapLayers = new Array();
-  let highlightedOrderId = null;
-
-  window.addEventListener("DOMContentLoaded", function() {
-    loadState();
-    document.getElementById("cfg-base").value = state.settings.baseAddress;
-    document.getElementById("cfg-apikey").value = state.settings.apiKey || "";
-    document.getElementById("cfg-model").value = state.settings.model || "openai/gpt-4o-mini";
-    renderAll();
-  });
-
-  function loadState() {
-    try {
-      const saved = localStorage.getItem("service_master_ai_v2");
-      if (saved) {
-        const p = JSON.parse(saved);
-        state.orders = Array.isArray(p.orders) ? p.orders : new Array();
-        state.settings = Object.assign({}, state.settings, p.settings || {});
-      }
-    } catch (e) { console.error(e); }
-  }
-
-  function saveState() {
-    localStorage.setItem("service_master_ai_v2", JSON.stringify(state));
-    renderAll();
-  }
-
-  function showToast(msg, color) {
-    const t = document.getElementById("toast");
-    t.textContent = msg; t.style.background = color || "#10b981"; t.style.display = "block";
-    clearTimeout(t._timer);
-    t._timer = setTimeout(function() { t.style.display = "none"; }, 2500);
-  }
-
-  function switchTab(tabId) {
-    document.querySelectorAll(".tab-page").forEach(function(el) { el.classList.remove("active"); });
-    document.querySelectorAll(".nav-btn").forEach(function(el) { el.classList.remove("active"); });
-    document.getElementById(tabId).classList.add("active");
-    document.querySelector('.nav-btn[data-tab="' + tabId + '"]').classList.add("active");
-    if (tabId === "tab-map") {
-      setTimeout(function() { initMap(); refreshMapRoute(false); }, 80);
-    }
-  }
-
-  function toggleRecording() {
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRec) { showToast("Браузер не поддерживает запись голоса", "#f59e0b"); return; }
-
-    if (shouldRecord) {
-      shouldRecord = false;
-      if (recognition) recognition.stop();
-      updateRecordUI(false);
-      liveAnalyze(true);
-      return;
-    }
-
-    shouldRecord = true;
-    updateRecordUI(true);
-    startSpeechEngine(SpeechRec);
-  }
-
-  function updateRecordUI(active) {
-    const btn = document.getElementById("btn-record");
-    const st = document.getElementById("rec-status");
-    if (active) {
-      btn.classList.add("recording");
-      btn.innerHTML = "⏹️ Остановить запись вручную";
-      st.textContent = "🔴 Идёт запись и авторазбор...";
-      st.style.color = "#ef4444";
-    } else {
-      btn.classList.remove("recording");
-      btn.innerHTML = "🎙️ Начать запись разговора";
-      st.textContent = "Запись остановлена";
-      st.style.color = "#10b981";
-    }
-  }
-
-  function startSpeechEngine(SpeechRec) {
-    if (!shouldRecord) return;
-    recognition = new SpeechRec();
-    recognition.lang = "ru-RU";
-    recognition.continuous = true;
-    recognition.interimResults = true;
-    const textarea = document.getElementById("transcript");
-    let baseText = textarea.value ? textarea.value.trim() + " " : "";
-
-    recognition.onresult = function(event) {
-      let interim = "";
-      for (let i = event.resultIndex; i < event.results.length; i++) {
-        const tr = event.results.item(i).item(0).transcript;
-        if (event.results.item(i).isFinal) baseText += tr + " ";
-        else interim += tr;
-      }
-      textarea.value = (baseText + interim).trim();
-      scheduleLiveAnalyze();
-    };
-
-    recognition.onerror = function(e) {
-      if (e.error === "not-allowed") { shouldRecord = false; updateRecordUI(false); showToast("Доступ к микрофону запрещён", "#ef4444"); }
-    };
-
-    recognition.onend = function() {
-      if (shouldRecord) {
-        setTimeout(function() { startSpeechEngine(SpeechRec); }, 200);
-      }
-    };
-
-    recognition.start();
-  }
-
-  function scheduleLiveAnalyze() {
-    clearTimeout(liveTimer);
-    liveTimer = setTimeout(function() { liveAnalyze(false); }, 700);
-  }
-
-  function clearTranscript() {
-    document.getElementById("transcript").value = "";
-    document.getElementById("d-brand").value = "";
-    document.getElementById("d-model").value = "";
-    document.getElementById("d-year").value = "";
-    document.getElementById("d-diag-price").value = "";
-    document.getElementById("d-issue").value = "";
-    document.getElementById("d-address").value = "";
-    document.getElementById("d-phone").value = "";
-    document.getElementById("d-day").value = "";
-    document.getElementById("d-time").value = "";
-    setDraftType("unknown");
-  }
-
-  function simulateCall(kind) {
-    const samples = {
-      paid: "Здравствуйте! Сломался холодильник Indesit, не морозит верхняя камера. Адрес Воронеж, Московский проспект 97. Телефон 8 920 455 12 34. Мастер: Выезд и диагностика будут стоить 1000 рублей, приеду завтра в 15:30.",
-      warranty: "Добрый день, не сливает воду стиральная машина Haier модель HW60-BP12929A, год выпуска 2025, есть чек и фото шильдика. Адрес Плехановская 42, телефон 8 951 888 77 66, удобно сегодня в 17:00."
-    };
-    document.getElementById("transcript").value = samples[kind];
-    liveAnalyze(true);
-  }
-  async function liveAnalyze(useCloudAI) {
-    const text = document.getElementById("transcript").value.trim();
-    if (!text) return;
-    applyParsedFields(parseCallLocally(text));
-    if (useCloudAI && state.settings.apiKey) {
-      try {
-        const prompt = 'Верни ТОЛЬКО JSON: {"type":"paid|warranty|unknown","reason":"","category":"Холодильник|Стиральная машина|Посудомоечная машина|Варочная панель|Духовой шкаф","brand":"","model":"","year":"","diagPrice":"","issue":"","address":"","phone":"","day":"","time":"HH:MM"}. Правила: paid если озвучена цена выезда и диагностики; warranty если есть модель, год выпуска, чек или шильдик. Текст: ' + text;
-        const resp = await fetch("https://openrouter.ai", {
-          method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + state.settings.apiKey },
-          body: JSON.stringify({ model: state.settings.model || "openai/gpt-4o-mini", messages: new Array({ role: "user", content: prompt }), temperature: 0.1 })
-        });
-        const data = await resp.json();
-        const raw = (data.choices && data.choices.at(0) && data.choices.at(0).message.content) || "";
-        applyParsedFields(JSON.parse(raw.replace(/```json|```/g, "").trim()));
-      } catch (e) { console.warn(e); }
-    }
-  }
-
-  function parseCallLocally(text) {
-    const low = text.toLowerCase();
-    let category = "Холодильник";
-    if (/стирал/i.test(low)) category = "Стиральная машина";
-    else if (/посудомо/i.test(low)) category = "Посудомоечная машина";
-    else if (/варочн|плит|индукц/i.test(low)) category = "Варочная панель";
-    else if (/духов|шкаф/i.test(low)) category = "Духовой шкаф";
-
-    const hasPaid = /(выезд|диагностик)/i.test(low);
-    const priceMatch = text.match(/(?:выезд[^0-9]{0,25}|диагностик[^0-9]{0,25}|стоит[^0-9]{0,15})(\d{3,5})\s*(?:руб|₽|р\b)?/i) || text.match(/(\d{3,5})\s*(?:руб|₽)/i);
-    const hasWarrantyWord = /(чек|шильдик|год\s*выпуска|гарант|дат\w*\s*продаж)/i.test(low);
-    const yearMatch = text.match(/\b(202\d)\s*(?:г|год)?/i) || text.match(/(\d{1,2}[./-]\d{1,2}[./-]\d{2,4})/);
-    const modelMatch = text.match(/\b([A-Za-z0-9]{2,10}[-][A-Za-z0-9-]{2,15})\b/) || text.match(/модел\w*\s+([A-Za-z0-9-]{3,18})/i);
-
-    let type = "unknown", reason = "Слушаю разговор для определения статуса...";
-    if (hasPaid && priceMatch) { type = "paid"; reason = "Платная заявка: озвучены выезд/диагностика и сумма " + priceMatch.at(1) + " ₽."; }
-    else if (hasWarrantyWord || (yearMatch && modelMatch)) { type = "warranty"; reason = "Гарантия: указаны модель, год выпуска, чек или шильдик."; }
-
-    const brands = new Array("Haier", "Bosch", "Indesit", "Samsung", "LG", "Ariston", "Beko", "Atlant", "Атлант", "Electrolux", "Candy", "Gorenje", "Whirlpool", "Siemens", "Hansa", "Midea");
-    let brand = "";
-    for (let i = 0; i < brands.length; i++) { if (low.includes(brands.at(i).toLowerCase())) { brand = brands.at(i); break; } }
-
-    const phoneMatch = text.match(/(\+7|8)[\s\-()]*\d{3}[\s\-()]*\d{3}[\s\-]*\d{2}[\s\-]*\d{2}/);
-    const timeMatch = text.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
-    let day = /сегодня/i.test(low) ? "Сегодня" : /завтра/i.test(low) ? "Завтра" : /послезавтра/i.test(low) ? "Послезавтра" : "";
-    let address = "";
-    const addrMatch = text.match(/адрес[:\s-]*([^.!?\n]+?)(?=\s*(?:телефон|удобно|сегодня|завтра|$|\.|,))/i);
-    if (addrMatch) address = addrMatch.at(1).replace(/воронеж,?\s*/i, "").trim();
-
-    let yearInfo = yearMatch ? yearMatch.at(1) : "";
-    if (/чек/i.test(low)) yearInfo = (yearInfo ? yearInfo + ", " : "") + "есть чек";
-    if (/шильдик/i.test(low)) yearInfo = (yearInfo ? yearInfo + ", " : "") + "есть шильдик";
-
-    return {
-      type: type, reason: reason, category: category, brand: brand, model: modelMatch ? modelMatch.at(1) : "",
-      year: yearInfo, diagPrice: priceMatch ? priceMatch.at(1) : "", issue: text.slice(0, 140),
-      address: address, phone: phoneMatch ? phoneMatch.at(0) : "", day: day,
-      time: timeMatch ? timeMatch.at(1).padStart(2, "0") + ":" + timeMatch.at(2) : ""
-    };
-  }
-
-  function applyParsedFields(res) {
-    document.getElementById("ai-reason").textContent = "🤖 " + res.reason;
-    if (res.category) document.getElementById("d-category").value = res.category;
-    if (res.brand) document.getElementById("d-brand").value = res.brand;
-    if (res.model) document.getElementById("d-model").value = res.model;
-    if (res.year) document.getElementById("d-year").value = res.year;
-    if (res.diagPrice) document.getElementById("d-diag-price").value = res.diagPrice;
-    if (res.issue) document.getElementById("d-issue").value = res.issue;
-    if (res.address) document.getElementById("d-address").value = res.address;
-    if (res.phone) document.getElementById("d-phone").value = res.phone;
-    if (res.day) document.getElementById("d-day").value = res.day;
-    if (res.time) document.getElementById("d-time").value = res.time;
-    if (res.type && res.type !== "unknown") setDraftType(res.type);
-  }
-
-  function setDraftType(type) {
-    draftType = type;
-    const badge = document.getElementById("draft-badge");
-    document.getElementById("pick-paid").className = type === "paid" ? "btn-paid" : "btn-ghost";
-    document.getElementById("pick-warranty").className = type === "warranty" ? "btn-warranty" : "btn-ghost";
-    if (type === "paid") { badge.className = "pill pill-paid"; badge.textContent = "ПЛАТНАЯ"; document.getElementById("wrap-diag-price").style.display = "block"; document.getElementById("wrap-year").style.display = "none"; }
-    else if (type === "warranty") { badge.className = "pill pill-warranty"; badge.textContent = "ГАРАНТИЯ"; document.getElementById("wrap-diag-price").style.display = "none"; document.getElementById("wrap-year").style.display = "block"; }
-    else { badge.className = "pill pill-unknown"; badge.textContent = "ОПРЕДЕЛЕНИЕ..."; document.getElementById("wrap-diag-price").style.display = "block"; document.getElementById("wrap-year").style.display = "block"; }
-  }
-
-  async function confirmAndEnqueue() {
-    if (draftType === "unknown") { showToast("Выберите: Платная или Гарантия", "#f59e0b"); return; }
-    const address = document.getElementById("d-address").value.trim();
-    if (!address) { showToast("Укажите адрес клиента", "#f59e0b"); return; }
-    if (shouldRecord) toggleRecording();
-    const newId = Date.now().toString();
-    const o = {
-      id: newId, createdAt: Date.now(), type: draftType, status: "queued",
-      category: document.getElementById("d-category").value, brand: document.getElementById("d-brand").value.trim(),
-      model: document.getElementById("d-model").value.trim(), year: document.getElementById("d-year").value.trim(),
-      diagPrice: Number(document.getElementById("d-diag-price").value) || 0, issue: document.getElementById("d-issue").value.trim(),
-      address: address, phone: document.getElementById("d-phone").value.trim(), day: document.getElementById("d-day").value.trim(),
-      visitTime: document.getElementById("d-time").value.trim(), workDone: "", totalPrice: 0, partsCost: 0, lat: null, lng: null
-    };
-    const active = state.orders.filter(function(x) { return x.status !== "closed"; });
-    const closed = state.orders.filter(function(x) { return x.status === "closed"; });
-    state.orders = active.concat(o, closed);
-    clearTranscript(); saveState();
-
-    const showOnMap = confirm("Заявка подтверждена и поставлена в очередь!\n\nПоказать эту точку на карте с отмеченными имеющимися заявками?");
-    if (showOnMap) {
-      highlightedOrderId = newId;
-      switchTab("tab-map");
-    } else {
-      showToast("Заявка добавлена в очередь!");
-      switchTab("tab-queue");
-    }
-    const c = await geocodeVoronezh(o.address);
-    if (c) {
-      const t = state.orders.find(function(x) { return x.id === newId; });
-      if (t) { t.lat = c.lat; t.lng = c.lng; saveState(); if (showOnMap) refreshMapRoute(false); }
-    }
-  }
-
-  async function geocodeVoronezh(raw) {
-    const q = raw.toLowerCase().includes("воронеж") ? raw : "Воронеж, " + raw;
-    try {
-      const res = await fetch("https://openstreetmap.org" + encodeURIComponent(q));
-      const data = await res.json();
-      if (data && data.at(0)) return { lat: parseFloat(data.at(0).lat), lng: parseFloat(data.at(0).lon) };
-    } catch (e) { console.warn(e); }
-    return null;
-  }
-
-  function renderAll() {
-    const active = state.orders.filter(function(o) { return o.status !== "closed"; });
-    const closed = state.orders.filter(function(o) { return o.status === "closed"; });
-    document.getElementById("nav-q-count").textContent = active.length;
-    document.getElementById("closed-count").textContent = closed.length;
-    document.getElementById("queue-list").innerHTML = active.length === 0
-      ? '<div class="card" style="text-align:center; color:var(--muted); padding:24px;">Очередь пуста</div>'
-      : active.map(function(o, idx) {
-          const isWar = o.type === "warranty", isWork = o.status === "in_work";
-          const pill = isWork ? '<span class="pill pill-work">🟠 В работе</span>' : isWar ? '<span class="pill pill-warranty">🔵 Гарантия</span>' : '<span class="pill pill-paid">🟢 Платная</span>';
-          const dt = (o.day || "") + (o.visitTime ? " " + o.visitTime : "");
+const BASE={a:"Воронеж, ул. Донбасская, 1",lat:51.66855,lng:39.18525};
+let st={orders:[],key:""},dtype="unknown",rec=null,onRec=false,tmr=null,hiId=null;
+try{const s=JSON.parse(localStorage.getItem("sm_v3"));if(s)st=s;}catch(e){}
