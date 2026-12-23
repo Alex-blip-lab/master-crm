@@ -6,7 +6,6 @@
   <meta name="theme-color" content="#0f172a" />
   <title>СервисМастер ИИ — Воронеж</title>
 
-  <!-- Leaflet CSS для встроенных карт -->
   <link rel="stylesheet" href="https://unpkg.com" crossorigin="" />
   <script src="https://unpkg.com" crossorigin=""></script>
 
@@ -79,7 +78,6 @@
       align-items: center;
     }
 
-    /* Кнопки */
     button {
       font-family: inherit;
       border: none;
@@ -95,6 +93,7 @@
       transition: opacity 0.15s, transform 0.1s;
     }
     button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.35; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #fff; width: 100%; }
     .btn-paid { background: var(--paid); color: #052e16; }
     .btn-warranty { background: var(--warranty); color: #082f49; }
@@ -103,7 +102,6 @@
     .btn-ghost { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
     .btn-sm { padding: 7px 10px; font-size: 12px; border-radius: 8px; }
 
-    /* Большая кнопка записи звонка */
     .record-btn {
       width: 100%;
       padding: 18px;
@@ -123,7 +121,6 @@
       100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
     }
 
-    /* Поля ввода */
     label { display: block; font-size: 12px; color: var(--muted); margin: 8px 0 4px; }
     input, textarea, select {
       width: 100%;
@@ -138,7 +135,6 @@
     textarea { resize: vertical; min-height: 84px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-    /* Бейджи типов заявок */
     .pill {
       display: inline-block;
       padding: 3px 9px;
@@ -152,7 +148,6 @@
     .pill-work { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
     .pill-unknown { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.4); }
 
-    /* Карточка в очереди */
     .order-item {
       background: var(--card);
       border: 1px solid var(--border);
@@ -173,10 +168,9 @@
     }
     .order-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 
-    /* Карта */
     #map {
       width: 100%;
-      height: 62vh;
+      height: 60vh;
       min-height: 360px;
       border-radius: 14px;
       border: 1px solid var(--border);
@@ -192,7 +186,6 @@
     }
     .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; margin-right: 4px; }
 
-    /* Кастомные пины карты */
     .custom-pin {
       display: flex;
       align-items: center;
@@ -205,7 +198,6 @@
       box-shadow: 0 3px 10px rgba(0,0,0,0.5);
     }
 
-    /* Нижняя навигация */
     nav.bottom-nav {
       position: fixed;
       bottom: 0;
@@ -230,7 +222,6 @@
     .nav-btn.active { color: var(--primary); }
     .nav-icon { font-size: 19px; line-height: 1; }
 
-    /* Модальное окно */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -269,7 +260,6 @@
   </style>
 </head>
 <body>
-
 <header>
   <h1>🛠️ СервисМастер <span style="color:var(--primary)">ИИ</span></h1>
   <span class="badge-base">📍 Воронеж, Донбасская 1</span>
@@ -279,7 +269,6 @@
 
 <div class="container">
 
-  <!-- ВКЛАДКА 1: ПРИЁМ ЗВОНКА И ИИ-АНАЛИЗ -->
   <section id="tab-call" class="tab-page active">
     <div class="card">
       <div class="card-title">
@@ -301,14 +290,13 @@
       </div>
 
       <label>Стенограмма разговора (автозаполнение с микрофона или ручной ввод):</label>
-      <textarea id="transcript" placeholder="Здесь появится текст разговора... Например: «Здравствуйте, холодильник Haier не морозит, модель HRF-236, дата продажи 15.05.2025, адрес Плехановская 42...»"></textarea>
+      <textarea id="transcript" placeholder="Здесь появится текст разговора..."></textarea>
 
       <button class="btn-primary" style="margin-top:10px;" onclick="analyzeCall()">
         🧠 Анализировать разговор и определить статус
       </button>
     </div>
 
-    <!-- Блок подтверждения распознанной заявки -->
     <div id="draft-card" class="card" style="display:none; border: 1px solid var(--primary);">
       <div class="card-title">
         <span>✅ Подтверждение заявки мастером</span>
@@ -319,3 +307,204 @@
 
       <label>Статус заявки (подтвердите или скорректируйте):</label>
       <div class="grid-2">
+        <button id="pick-paid" class="btn-ghost" onclick="setDraftType('paid')">🟢 Платная (Частный)</button>
+        <button id="pick-warranty" class="btn-ghost" onclick="setDraftType('warranty')">🔵 Гарантия (АСЦ)</button>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label>Телефон клиента</label>
+          <input id="d-phone" placeholder="+7 (900) 000-00-00" />
+        </div>
+        <div>
+          <label>Желаемое время визита</label>
+          <input id="d-time" type="time" />
+        </div>
+      </div>
+
+      <label>Адрес в Воронеже (для маршрута на карте)</label>
+      <input id="d-address" placeholder="Например: Московский проспект 97" />
+
+      <div class="grid-2">
+        <div>
+          <label>Техника / Модель</label>
+          <input id="d-model" placeholder="Например: Haier HRF236" />
+        </div>
+        <div id="wrap-sale-date">
+          <label>Дата продажи (для гарантии)</label>
+          <input id="d-sale-date" placeholder="ДД.ММ.ГГГГ" />
+        </div>
+        <div id="wrap-diag-price" style="display:none;">
+          <label>Озвучено: выезд и диагностика (₽)</label>
+          <input id="d-diag-price" type="number" placeholder="1000" />
+        </div>
+      </div>
+
+      <label>Жалоба / описание неисправности</label>
+      <textarea id="d-issue" style="min-height:60px;"></textarea>
+
+      <button class="btn-primary" style="margin-top:12px; background:var(--paid); color:#052e16;" onclick="confirmAndEnqueue()">
+        📥 Подтвердить статус и поставить в очередь
+      </button>
+    </div>
+  </section>
+
+  <section id="tab-queue" class="tab-page">
+    <div class="card" style="padding:10px 14px; display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <div style="font-size:13px; font-weight:700;">Активная очередь выполнения</div>
+        <div style="font-size:11px; color:var(--muted);">Маршрут строится по порядку списка сверху вниз</div>
+      </div>
+      <button class="btn-ghost btn-sm" onclick="openManualNew()">+ Вручную</button>
+    </div>
+
+    <div id="queue-list"></div>
+
+    <div class="card" style="margin-top:16px;">
+      <div class="card-title">
+        <span>🏁 Закрытые заявки (<span id="closed-count">0</span>)</span>
+        <span style="font-size:11px; font-weight:400;">Скрыты с карты</span>
+      </div>
+      <div id="closed-list"></div>
+    </div>
+  </section>
+
+  <section id="tab-map" class="tab-page">
+    <div class="card" style="padding:10px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <span style="font-size:13px; font-weight:700;">🗺️ Маршрут от ул. Донбасская, 1</span>
+        <button class="btn-ghost btn-sm" onclick="refreshMapRoute(true)">🔄 Обновить точки</button>
+      </div>
+
+      <div id="map"></div>
+
+      <div id="route-summary" style="font-size:12px; color:#cbd5e1; margin-top:8px; background:var(--bg); padding:8px 10px; border-radius:8px;">
+        Загрузка маршрута...
+      </div>
+
+      <div class="legend">
+        <span><i class="dot" style="background:#a855f7;"></i>База (Донбасская 1)</span>
+        <span><i class="dot" style="background:#10b981;"></i>Платная (в очереди)</span>
+        <span><i class="dot" style="background:#0ea5e9;"></i>Гарантия (в очереди)</span>
+        <span><i class="dot" style="background:#f59e0b;"></i>В работе</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-tools" class="tab-page">
+    <div class="card">
+      <div class="card-title">💰 Финансы и статистика</div>
+      <div class="grid-2">
+        <div style="background:var(--bg); padding:10px; border-radius:10px;">
+          <div style="font-size:11px; color:var(--muted);">Частные (выручка)</div>
+          <div id="stat-paid" style="font-size:18px; font-weight:800; color:var(--paid);">0 ₽</div>
+        </div>
+        <div style="background:var(--bg); padding:10px; border-radius:10px;">
+          <div style="font-size:11px; color:var(--muted);">Гарантия АСЦ (актов)</div>
+          <div id="stat-warranty" style="font-size:18px; font-weight:800; color:var(--warranty);">0 шт.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🤖 ИИ-диагност на выезде</div>
+      <label>Модель техники и симптомы поломки:</label>
+      <input id="diag-query" placeholder="Например: Bosch KGN39 мигает температура, обмерз испаритель" />
+      <button class="btn-primary" style="margin-top:8px;" onclick="runAiDiagnostic()">🔍 Подсказать причины и проверку</button>
+      <div id="diag-result" style="display:none; margin-top:10px; font-size:13px; line-height:1.45; background:var(--bg); padding:10px; border-radius:10px; white-space:pre-wrap;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚙️ Настройки ИИ и базы</div>
+      <label>Базовый адрес старта (Воронеж):</label>
+      <input id="cfg-base" value="Воронеж, ул. Донбасская, 1" />
+      <label>OpenRouter / OpenAI API Key (необязательно — без него работает встроенный анализатор):</label>
+      <input id="cfg-apikey" type="password" placeholder="sk-or-v1-..." />
+      <label>Модель ИИ:</label>
+      <input id="cfg-model" value="openai/gpt-4o-mini" />
+      <button class="btn-primary" style="margin-top:10px;" onclick="saveSettings()">💾 Сохранить настройки</button>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <button class="btn-ghost btn-sm" onclick="exportBackup()">📤 Скачать JSON</button>
+        <button class="btn-ghost btn-sm" onclick="document.getElementById('import-file').click()">📥 Загрузить JSON</button>
+        <input id="import-file" type="file" accept=".json" style="display:none" onchange="importBackup(event)" />
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div id="order-modal" class="modal-backdrop">
+  <div class="modal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3 id="m-title" style="margin:0; font-size:16px;">Карточка заявки</h3>
+      <button class="btn-ghost btn-sm" onclick="closeModal()">✕</button>
+    </div>
+
+    <input type="hidden" id="m-id" />
+
+    <div class="grid-2">
+      <div>
+        <label>Тип заявки</label>
+        <select id="m-type" onchange="toggleModalFields()">
+          <option value="paid">🟢 Платная (Частный)</option>
+          <option value="warranty">🔵 Гарантия (АСЦ)</option>
+        </select>
+      </div>
+      <div>
+        <label>Статус выполнения</label>
+        <select id="m-status">
+          <option value="queued">В очереди</option>
+          <option value="in_work">🟠 В работе (на объекте)</option>
+          <option value="closed">🏁 Закрыта (убрать с карты)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <label>Телефон</label>
+        <input id="m-phone" />
+      </div>
+      <div>
+        <label>Время визита</label>
+        <input id="m-time" type="time" />
+      </div>
+    </div>
+
+    <label>Адрес (Воронеж)</label>
+    <input id="m-address" />
+
+    <div class="grid-2">
+      <div>
+        <label>Модель техники</label>
+        <input id="m-model" />
+      </div>
+      <div id="m-wrap-sale">
+        <label>Дата продажи</label>
+        <input id="m-sale-date" />
+      </div>
+      <div id="m-wrap-diag">
+        <label>Выезд и диагностика (₽)</label>
+        <input id="m-diag-price" type="number" />
+      </div>
+    </div>
+
+    <div id="m-wrap-serial">
+      <label>Серийный номер / Номер акта АСЦ</label>
+      <input id="m-serial" placeholder="S/N или № акта" />
+    </div>
+
+    <label>Жалоба клиента</label>
+    <textarea id="m-issue" style="min-height:54px;"></textarea>
+
+    <label>Выполненные работы и запчасти</label>
+    <textarea id="m-work-done" style="min-height:60px;" placeholder="Что сделано, какие детали заменены..."></textarea>
+
+    <div id="m-wrap-money" class="grid-2">
+      <div>
+        <label>Итого с клиента (₽)</label>
+        <input id="m-total" type="number" placeholder="0" />
+      </div>
+      <div>
+        <label>Расход на запчасти (₽)</label>
